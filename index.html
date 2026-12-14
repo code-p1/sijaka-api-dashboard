@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIJAKA API — Dashboard Jadwal Kecamatan Soreang</title>
-<meta name="description" content="Dashboard baca-saja untuk menampilkan seluruh hasil API SIJAKA (/api/v1): kegiatan, surat masuk, agenda mingguan, rekap, data master, dan pencarian arsip Kecamatan Soreang.">
+<title>SIJAKA — Dashboard Jadwal Kecamatan Soreang</title>
+<meta name="description" content="Dashboard jadwal Kecamatan Soreang dari snapshot data SIJAKA: kegiatan, surat masuk, agenda mingguan, rekap, data master, dan pencarian arsip.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1e3a'/%3E%3Cpath d='M18 3 7 18h6l-2 11 12-16h-6z' fill='%23ffb703'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -169,9 +169,9 @@ pre.json{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Con
 .alert.info{background:#eaf2fe;border-color:#c3d9f8;color:#173f6e}
 html[data-theme="dark"] .alert.err{background:#2c1414;color:#ffb3b3}
 html[data-theme="dark"] .alert.info{background:#12233d;color:#bcd6fb}
-.demo-banner{display:none;margin-top:22px;background:linear-gradient(92deg,#fff3cf,#ffe9e2);border:1px solid #f0dfa8;color:#7a5b00;border-radius:var(--r);padding:15px 22px;font-weight:700;font-size:.93rem}
-.demo-banner.show{display:block}
-html[data-theme="dark"] .demo-banner{background:#2c2510;color:#f3d98b}
+.snap-banner{display:none;margin-top:22px;background:linear-gradient(92deg,#fff3cf,#ffe9e2);border:1px solid #f0dfa8;color:#7a5b00;border-radius:var(--r);padding:15px 22px;font-weight:700;font-size:.93rem}
+.snap-banner.show{display:block}
+html[data-theme="dark"] .snap-banner{background:#2c2510;color:#f3d98b}
 /* modal + toast */
 .modal-bg{position:fixed;inset:0;background:rgba(6,14,28,.62);backdrop-filter:blur(4px);z-index:90;display:none;align-items:flex-end;justify-content:center;padding:0}
 .modal-bg.show{display:flex}
@@ -227,9 +227,9 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
     </a>
     <nav class="main" aria-label="Navigasi utama">
       <a href="#hari-ini">Hari Ini</a><a href="#mingguan">Mingguan</a><a href="#kegiatan">Kegiatan</a>
-      <a href="#surat">Surat Masuk</a><a href="#rekap">Rekap</a><a href="#master">Master</a><a href="#endpoint">Endpoint</a>
+      <a href="#surat">Surat Masuk</a><a href="#rekap">Rekap</a><a href="#master">Master</a><a href="#endpoint">Data JSON</a>
     </nav>
-    <span class="status-pill" id="statusPill"><span class="dot" id="statusDot"></span><span class="lbl" id="statusText">Belum terhubung</span></span>
+    <span class="status-pill" id="statusPill"><span class="dot" id="statusDot"></span><span class="lbl" id="statusText">Memuat snapshot…</span></span>
     <button class="icon-btn" id="themeBtn" title="Mode gelap / terang" aria-label="Ganti tema">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
     </button>
@@ -241,55 +241,43 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
     <div>
       <div class="eyebrow">Sistem Informasi Jadwal Kecamatan</div>
       <h1>Seluruh Jadwal,<br><span class="hl">Satu Layar.</span></h1>
-      <p class="lead">Dashboard baca-saja yang menampilkan <b>semua hasil API SIJAKA</b> — kegiatan hari ini, agenda mingguan, daftar kegiatan, surat masuk, rekap bulanan, teks rekap harian, data master, dan pencarian arsip — langsung dari endpoint <b>/api/v1</b> dengan kunci API Anda.</p>
+      <p class="lead">Dashboard baca-saja yang menampilkan <b>data SIJAKA</b> — kegiatan hari ini, agenda mingguan, daftar kegiatan, surat masuk, rekap bulanan, teks rekap harian, data master, dan pencarian arsip — dari berkas snapshot <b>data.json</b> yang menyertai halaman ini.</p>
       <div class="hero-badges">
-        <span class="hbadge"><b>11</b> endpoint GET</span>
+        <span class="hbadge">Mode <b>Snapshot</b></span>
         <span class="hbadge">Baca-saja · tanpa input/ubah</span>
         <span class="hbadge">Zona waktu <b>Asia/Jakarta</b></span>
         <span class="hbadge" id="todayBadge">—</span>
       </div>
     </div>
 
-    <form class="connect" id="connectForm">
-      <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Hubungkan ke API SIJAKA</h2>
-      <p class="sub">Isi alamat server SIJAKA dan kunci API dari tab <b>Master</b> di aplikasi SIJAKA, lalu muat semua data sekaligus.</p>
-      <div class="field">
-        <label for="baseUrl">Alamat API (Base URL)</label>
-        <input id="baseUrl" type="url" inputmode="url" placeholder="https://sijaka.contoh.go.id" autocomplete="url">
+    <div class="connect" id="snapshotCard">
+      <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg> Data Snapshot SIJAKA</h2>
+      <p class="sub">Halaman ini hanya membaca berkas <b>data.json</b> di folder yang sama. Tidak ada alamat API, tidak ada kunci, dan tidak ada data yang dikirim ke mana pun.</p>
+      <div class="kv" style="margin:6px 0 4px">
+        <dt>Snapshot per</dt><dd id="snapWhen">memuat…</dd>
+        <dt>Kegiatan</dt><dd id="snapEvents">–</dd>
+        <dt>Surat masuk</dt><dd id="snapInv">–</dd>
       </div>
-      <div class="field">
-        <label for="apiKey">Kunci API</label>
-        <input id="apiKey" type="password" placeholder="Tempel kunci API dari tab Master" autocomplete="off">
-      </div>
-      <div class="row2">
-        <div class="field"><label for="dateInput">Tanggal acuan</label><input id="dateInput" type="date"></div>
-        <div class="field"><label for="monthInput">Bulan rekap</label><input id="monthInput" type="month"></div>
-      </div>
-      <label class="check"><input type="checkbox" id="remember"> Ingat alamat &amp; kunci di browser ini saja (localStorage perangkat ini)</label>
-      <button class="btn btn-grad" type="submit" id="loadBtn">Muat Semua Data API</button>
-      <div style="height:10px"></div>
-      <button class="btn btn-ghost" type="button" id="demoBtn">Lihat Mode Demo</button>
-      <div class="warn"><b>Penting:</b> jangan pernah menulis kunci API di dalam file ini atau mengunggahnya ke GitHub. Kunci hanya diketik di halaman ini dan dikirim sebagai header <code>X-API-Key</code> ke server SIJAKA Anda.</div>
-    </form>
+      <div class="warn">Snapshot adalah potret data pada waktu ekspor. Surat atau kegiatan baru di SIJAKA tampil setelah <b>data.json</b> diganti dengan ekspor yang lebih baru.</div>
+    </div>
   </div>
 </div>
 
 <main class="wrap">
   <div class="stats" aria-label="Ringkasan">
-    <div class="stat"><div class="num" id="stToday">–</div><div class="lbl">Kegiatan Hari Ini</div><div class="note" id="stTodayNote">dari events/today</div></div>
-    <div class="stat"><div class="num" id="stEvents">–</div><div class="lbl">Total Kegiatan</div><div class="note">dari events</div></div>
-    <div class="stat"><div class="num" id="stInv">–</div><div class="lbl">Surat Masuk</div><div class="note">dari invitations</div></div>
-    <div class="stat"><div class="num" id="stEp">0/11</div><div class="lbl">Endpoint Berhasil</div><div class="note" id="stEpNote">semua GET /api/v1</div></div>
+    <div class="stat"><div class="num" id="stToday">–</div><div class="lbl">Kegiatan Hari Ini</div><div class="note" id="stTodayNote">pada tanggal snapshot</div></div>
+    <div class="stat"><div class="num" id="stEvents">–</div><div class="lbl">Total Kegiatan</div><div class="note">di dalam snapshot</div></div>
+    <div class="stat"><div class="num" id="stInv">–</div><div class="lbl">Surat Masuk</div><div class="note">terkonfirmasi</div></div>
+    <div class="stat"><div class="num" id="stEp">–</div><div class="lbl">Bagian Data</div><div class="note" id="stEpNote">di dalam data.json</div></div>
   </div>
 
   <div class="alert err" id="alertBox" role="alert"></div>
-  <div class="demo-banner" id="snapshotBanner"></div>
-  <div class="demo-banner" id="demoBanner">Mode Demo aktif — data di bawah adalah <b>contoh tampilan</b>, bukan data asli Kecamatan Soreang. Hubungkan alamat API + kunci API untuk menampilkan data sebenarnya.</div>
+  <div class="snap-banner" id="snapshotBanner"></div>
 
   <!-- HARI INI -->
   <section class="blk" id="hari-ini">
     <div class="sec-head"><div class="grow">
-      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/events/today</div>
+      <div class="eyebrow" style="color:var(--orange)">Snapshot · kegiatan</div>
       <h2>Kegiatan <span class="hl">Hari Ini</span></h2>
       <p id="todaySub">Linimasa kegiatan pada tanggal acuan, urut jam mulai. Label “s.d. Selesai” ditampilkan persis seperti tertulis di surat.</p>
     </div></div>
@@ -299,20 +287,20 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
   <!-- MINGGUAN -->
   <section class="blk" id="mingguan">
     <div class="sec-head"><div class="grow">
-      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/agenda/weekly</div>
+      <div class="eyebrow" style="color:var(--orange)">Snapshot · agenda</div>
       <h2>Agenda <span class="hl">Mingguan</span></h2>
       <p>Agenda satu minggu siap dibagikan ke grup atau ditempel di papan pengumuman.</p>
     </div>
     <div class="toolbar"><button class="btn btn-ghost btn-sm" data-copy="weeklyOut">Salin teks</button></div></div>
-    <div class="panel"><pre class="textout" id="weeklyOut">Belum ada data. Hubungkan API atau aktifkan Mode Demo.</pre></div>
+    <div class="panel"><pre class="textout" id="weeklyOut">Memuat snapshot…</pre></div>
   </section>
 
   <!-- KEGIATAN -->
   <section class="blk" id="kegiatan">
     <div class="sec-head"><div class="grow">
-      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/events · /events/{id}</div>
+      <div class="eyebrow" style="color:var(--orange)">Snapshot · semua kegiatan</div>
       <h2>Semua <span class="hl">Kegiatan</span></h2>
-      <p>Klik kartu untuk memuat detail kegiatan dari endpoint <code>events/{id}</code>.</p>
+      <p>Klik kartu untuk melihat detail kegiatannya.</p>
     </div>
     <div class="toolbar"><input type="search" id="eventFilter" placeholder="Saring kegiatan…" aria-label="Saring kegiatan"></div></div>
     <div class="grid" id="eventGrid"></div>
@@ -321,9 +309,9 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
   <!-- SURAT -->
   <section class="blk" id="surat">
     <div class="sec-head"><div class="grow">
-      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/invitations · /invitations/{id}</div>
+      <div class="eyebrow" style="color:var(--orange)">Snapshot · surat masuk</div>
       <h2>Surat <span class="hl">Masuk</span></h2>
-      <p>Undangan yang masuk ke SIJAKA. Klik kartu untuk detail surat dari endpoint <code>invitations/{id}</code>.</p>
+      <p>Undangan yang masuk ke SIJAKA. Klik kartu untuk melihat detail suratnya.</p>
     </div>
     <div class="toolbar"><input type="search" id="invFilter" placeholder="Saring surat / pengirim…" aria-label="Saring surat masuk"></div></div>
     <div class="grid" id="invGrid"></div>
@@ -332,9 +320,9 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
   <!-- REKAP -->
   <section class="blk" id="rekap">
     <div class="sec-head"><div class="grow">
-      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/recap · /recap/daily-text</div>
+      <div class="eyebrow" style="color:var(--orange)">Snapshot · rekap</div>
       <h2>Rekap <span class="hl">Bulanan</span></h2>
-      <p>Ringkasan bulan terpilih beserta teks rekap harian siap dibagikan.</p>
+      <p>Ringkasan bulan snapshot beserta teks rekap harian siap dibagikan.</p>
     </div>
     <div class="toolbar"><button class="btn btn-ghost btn-sm" data-copy="dailyOut">Salin teks harian</button></div></div>
     <div class="two-col">
@@ -353,18 +341,18 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
   <!-- MASTER + SEARCH -->
   <section class="blk" id="master">
     <div class="sec-head"><div class="grow">
-      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/master · /search</div>
+      <div class="eyebrow" style="color:var(--orange)">Snapshot · master &amp; arsip</div>
       <h2>Data Master &amp; <span class="hl">Pencarian</span></h2>
-      <p>Organisasi, kategori, pengirim, tempat, dan unit dari endpoint master; pencarian arsip surat &amp; kegiatan.</p>
+      <p>Organisasi, kategori, pengirim, dan tempat; pencarian arsip surat &amp; kegiatan di dalam snapshot.</p>
     </div></div>
     <div class="two-col">
-      <div class="panel" id="masterPanel"><div class="empty"><b>Belum ada data master</b>Hubungkan API atau aktifkan Mode Demo.</div></div>
+      <div class="panel" id="masterPanel"><div class="empty"><b>Memuat data master…</b></div></div>
       <div class="panel">
         <form class="toolbar" id="searchForm" style="margin-bottom:16px">
           <input type="search" id="searchQ" placeholder="Kata kunci arsip, mis. Sipandu" style="flex:1;min-width:180px" aria-label="Kata kunci pencarian arsip">
-          <button class="btn btn-grad btn-sm" type="submit" style="width:auto">Cari di API</button>
+          <button class="btn btn-grad btn-sm" type="submit" style="width:auto">Cari</button>
         </form>
-        <div id="searchResults"><div class="empty"><b>Pencarian arsip</b>Ketik kata kunci lalu tekan Cari — hasilnya diambil dari <code>GET /api/v1/search</code>.</div></div>
+        <div id="searchResults"><div class="empty"><b>Pencarian arsip</b>Ketik kata kunci lalu tekan Cari — pencarian berjalan lokal di dalam snapshot.</div></div>
       </div>
     </div>
   </section>
@@ -372,9 +360,9 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
   <!-- ENDPOINT EXPLORER -->
   <section class="blk" id="endpoint">
     <div class="sec-head"><div class="grow">
-      <div class="eyebrow" style="color:var(--orange)">Semua respons apa adanya</div>
-      <h2>Penjelajah <span class="hl">Endpoint</span></h2>
-      <p>Ke-11 endpoint GET /api/v1 beserta status HTTP, waktu respons, dan JSON lengkapnya. Tidak ada yang disembunyikan — salin atau unduh per endpoint.</p>
+      <div class="eyebrow" style="color:var(--orange)">Isi data.json apa adanya</div>
+      <h2>Penjelajah <span class="hl">Data JSON</span></h2>
+      <p>Seluruh bagian data di dalam snapshot beserta JSON lengkapnya. Tidak ada yang disembunyikan — salin atau unduh per bagian.</p>
     </div>
     <div class="toolbar"><button class="btn btn-ghost btn-sm" id="downloadAll">Unduh semua JSON</button></div></div>
     <div style="display:grid;gap:14px" id="epList"></div>
@@ -386,15 +374,15 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
     <div class="foot-in">
       <div>
         <h3>SIJAKA — Sistem Informasi Jadwal Kecamatan</h3>
-        <p>Halaman ini statis (satu file <code>index.html</code>) dan aman di-hosting di GitHub Pages. Data tidak disimpan di halaman ini; setiap pemuatan mengambil langsung dari API SIJAKA yang bersifat baca-saja — halaman ini tidak bisa menginput, mengubah, atau menghapus apa pun.</p>
+        <p>Halaman ini statis (<code>index.html</code> + <code>data.json</code>) dan aman di-hosting di GitHub Pages. Ia hanya membaca snapshot data SIJAKA — tidak bisa menginput, mengubah, atau menghapus apa pun.</p>
       </div>
       <div class="foot-links">
         <a href="#hari-ini">Kegiatan Hari Ini</a><a href="#mingguan">Agenda Mingguan</a>
         <a href="#kegiatan">Semua Kegiatan</a><a href="#surat">Surat Masuk</a>
-        <a href="#rekap">Rekap Bulanan</a><a href="#endpoint">Penjelajah Endpoint</a>
+        <a href="#rekap">Rekap Bulanan</a><a href="#endpoint">Penjelajah Data JSON</a>
       </div>
     </div>
-    <div class="copyright"><span>Kecamatan Soreang · Kabupaten Bandung</span><span>API /api/v1 · Asia/Jakarta · GET saja</span></div>
+    <div class="copyright"><span>Kecamatan Soreang · Kabupaten Bandung</span><span>Snapshot data.json · Asia/Jakarta · baca-saja</span></div>
   </div>
 </footer>
 
@@ -410,9 +398,9 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
 <script>
 "use strict";
 /* ================================================================
-   SIJAKA API Dashboard — satu file statis untuk GitHub Pages.
-   Mengambil SEMUA endpoint GET /api/v1 SIJAKA dengan header
-   X-API-Key. Tidak ada kunci yang tertanam di file ini.
+   SIJAKA Dashboard — mode snapshot saja.
+   Membaca data.json di folder yang sama. Tanpa alamat API,
+   tanpa kunci API.
    ================================================================ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -511,41 +499,19 @@ function jsonHTML(v){
 
 /* ---------------- definisi 11 endpoint ---------------- */
 function endpointDefs(){
-  const date=$("#dateInput").value||todayJakarta();
-  const month=$("#monthInput").value||date.slice(0,7);
-  const q=$("#searchQ").value.trim();
   return[
-    {key:"health",   path:"/api/v1/health",            desc:"Status API & versi"},
-    {key:"today",    path:"/api/v1/events/today",      desc:"Kegiatan pada tanggal acuan", query:{date}},
-    {key:"events",   path:"/api/v1/events",            desc:"Daftar semua kegiatan", query:{limit:"200"}},
-    {key:"eventOne", path:"/api/v1/events/{id}",       desc:"Detail satu kegiatan (klik kartu kegiatan)", detail:true},
-    {key:"invitations",path:"/api/v1/invitations",     desc:"Daftar surat / undangan masuk", query:{limit:"200"}},
-    {key:"invOne",   path:"/api/v1/invitations/{id}",  desc:"Detail satu surat masuk (klik kartu surat)", detail:true},
-    {key:"recap",    path:"/api/v1/recap",             desc:"Rekap bulanan", query:{month}},
-    {key:"dailyText",path:"/api/v1/recap/daily-text",  desc:"Teks rekap harian siap dibagikan", query:{date}},
-    {key:"weekly",   path:"/api/v1/agenda/weekly",     desc:"Agenda mingguan", query:{date}},
-    {key:"master",   path:"/api/v1/master",            desc:"Data master: organisasi, kategori, pengirim, tempat, unit"},
-    {key:"search",   path:"/api/v1/search",            desc:"Pencarian arsip surat & kegiatan", query:{q:q||"Sipandu"}},
+    {key:"health",   path:"health",      desc:"Status & ringkasan snapshot"},
+    {key:"today",    path:"today",       desc:"Kegiatan pada tanggal snapshot"},
+    {key:"events",   path:"events",      desc:"Daftar semua kegiatan"},
+    {key:"invitations",path:"invitations",desc:"Daftar surat / undangan masuk"},
+    {key:"recap",    path:"recap",       desc:"Rekap bulanan"},
+    {key:"dailyText",path:"dailyText",   desc:"Teks rekap harian siap dibagikan"},
+    {key:"weekly",   path:"weekly",      desc:"Agenda mingguan"},
+    {key:"master",   path:"master",      desc:"Data master: organisasi, kategori, pengirim, tempat"},
+    {key:"search",   path:"search",      desc:"Hasil pencarian awal di snapshot"},
   ];
 }
 const state={mode:"idle",results:{},events:[],invitations:[],today:[]};
-function baseURL(){
-  let b=$("#baseUrl").value.trim().replace(/\/+$/,"");
-  b=b.replace(/\/api\/v1$/,"").replace(/\/api$/,"");
-  return b;
-}
-async function apiGet(path,query){
-  const url=new URL(baseURL()+path);
-  Object.entries(query||{}).forEach(([k,v])=>{if(v!==""&&v!=null)url.searchParams.set(k,v)});
-  const t0=performance.now();
-  const res=await fetch(url.toString(),{method:"GET",headers:{"X-API-Key":$("#apiKey").value.trim(),"Accept":"application/json"}});
-  const ms=Math.round(performance.now()-t0);
-  let body=null;const text=await res.text();
-  try{body=JSON.parse(text)}catch{body={raw:text}}
-  /* bila server menolak parameter query (400), coba sekali tanpa parameter */
-  if(res.status===400&&query&&Object.keys(query).length)return apiGet(path,{});
-  return{status:res.status,ms,body,url:url.toString()};
-}
 
 /* ---------------- render per bagian ---------------- */
 function setStatus(kind,text){
@@ -555,7 +521,7 @@ function setStatus(kind,text){
 function renderToday(list){
   state.today=list;
   $("#stToday").textContent=list.length;
-  $("#todaySub").textContent="Linimasa "+fmtDate($("#dateInput").value||todayJakarta())+" — "+list.length+" kegiatan, urut jam mulai. Klik kartu untuk detail.";
+  $("#todaySub").textContent="Linimasa "+fmtDate(state.snapshotDate||todayJakarta())+" — "+list.length+" kegiatan, urut jam mulai. Klik kartu untuk detail.";
   $("#todayList").innerHTML=list.length?list.map((o,i)=>
     '<div class="tl-item"><div class="tl-time">'+esc(F.start(o)||"—")+"<small>"+esc(F.end(o)?(/^s\.d\./i.test(F.end(o))?F.end(o):"s.d. "+F.end(o)):"")+' WIB</small></div>'
     +'<div class="tl-rail"><span class="tl-dot'+(isLive(o)?" live":"")+'"></span></div>'
@@ -567,7 +533,7 @@ function renderGrid(el,list,kind,filterText){
   const q=(filterText||"").toLowerCase();
   const shown=list.map((o,i)=>({o,i})).filter(({o})=>!q||JSON.stringify(o).toLowerCase().includes(q));
   el.innerHTML=shown.length?shown.map(({o,i})=>cardHTML(o,kind,i)).join("")
-    :emptyHTML(q?"Tidak ada yang cocok":"Belum ada data",q?"Coba kata saring lain.":"Hubungkan API atau aktifkan Mode Demo.");
+    :emptyHTML(q?"Tidak ada yang cocok":"Belum ada data",q?"Coba kata saring lain.":"Snapshot belum termuat.");
   bindCards(el);
 }
 function textFrom(data,keys){
@@ -606,7 +572,7 @@ function renderRecap(data){
   $("#recapBars").innerHTML=bars.map(b=>
     '<div class="bar-row"><span>'+esc(b.label)+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(b.val/max*100)+'%"></span></span><span class="bar-val">'+b.val+"</span></div>"
   ).join("");
-  $("#recapEmpty").innerHTML=(kpis.length||bars.length)?"":emptyHTML("Rekap belum terisi","Angka rekap akan muncul di sini setelah API terhubung.");
+  $("#recapEmpty").innerHTML=(kpis.length||bars.length)?"":emptyHTML("Rekap belum terisi","Angka rekap akan muncul di sini setelah snapshot termuat.");
 }
 function renderMaster(data){
   const groups=[];
@@ -626,7 +592,7 @@ function renderMaster(data){
         const color=typeof it==="object"?pick(it,["color","warna"]):"";
         return '<span class="pill">'+(color?'<i style="background:'+esc(color)+'"></i>':"")+esc(nm)+"</span>";
       }).join("")+"</div></div>"
-  ).join(""):emptyHTML("Belum ada data master","Hubungkan API atau aktifkan Mode Demo.");
+  ).join(""):emptyHTML("Belum ada data master","Snapshot belum termuat.");
 }
 function renderSearch(data,q){
   const list=asArray(data);
@@ -642,25 +608,25 @@ function renderEndpoints(){
   const defs=endpointDefs();
   $("#epList").innerHTML=defs.map(d=>{
     const r=state.results[d.key];
-    const qs=d.query?"?"+new URLSearchParams(d.query).toString():"";
-    const http=r?'<span class="http s'+String(r.status)[0]+'">HTTP '+r.status+(r.ms!=null?" · "+r.ms+" ms":"")+"</span>"
-                :'<span class="http">'+(d.detail?"klik kartu untuk memuat":"belum dimuat")+"</span>";
+    const badge=r?'<span class="http s2">ada di snapshot</span>'
+                 :'<span class="http">tidak ada di snapshot</span>';
     return '<div class="ep" id="ep-'+d.key+'"><button class="ep-head" data-ep="'+d.key+'">'
-      +'<span class="method">GET</span><span class="ep-path">'+esc(d.path+qs)+'</span>'
-      +'<span class="ep-desc">'+esc(d.desc)+"</span>"+http+"</button>"
+      +'<span class="method">JSON</span><span class="ep-path">'+esc(d.path)+'</span>'
+      +'<span class="ep-desc">'+esc(d.desc)+"</span>"+badge+"</button>"
       +'<div class="ep-body">'
       +(r?'<div class="ep-actions"><button class="btn btn-ghost btn-sm" data-copyjson="'+d.key+'">Salin JSON</button>'
            +'<button class="btn btn-ghost btn-sm" data-dljson="'+d.key+'">Unduh JSON</button></div>'
            +'<pre class="json">'+jsonHTML(r.body)+"</pre>"
-         :'<p style="color:var(--muted);font-size:.9rem">'+(d.detail?"Endpoint detail dimuat saat Anda mengklik kartu kegiatan/surat — responsnya akan tampil di sini.":"Respons endpoint ini akan tampil di sini setelah data dimuat.")+"</p>")
+         :'<p style="color:var(--muted);font-size:.9rem">Bagian ini tidak ada di dalam data.json.</p>')
       +"</div></div>";
   }).join("");
   $$("[data-ep]").forEach(b=>b.onclick=()=>$("#ep-"+b.dataset.ep).classList.toggle("open"));
   $$("[data-copyjson]").forEach(b=>b.onclick=async e=>{e.stopPropagation();
     await navigator.clipboard.writeText(JSON.stringify(state.results[b.dataset.copyjson].body,null,2));toast("JSON disalin")});
   $$("[data-dljson]").forEach(b=>b.onclick=e=>{e.stopPropagation();download(b.dataset.dljson+".json",JSON.stringify(state.results[b.dataset.dljson].body,null,2))});
-  const ok=defs.filter(d=>state.results[d.key]&&state.results[d.key].status===200).length;
-  $("#stEp").textContent=ok+"/11";$("#stEpNote").textContent=ok>=9?"2 detail dimuat saat kartu diklik":"semua GET /api/v1";
+  const ok=defs.filter(d=>state.results[d.key]).length;
+  $("#stEp").textContent=ok+"/"+defs.length;
+  $("#stEpNote").textContent="bagian data di data.json";
 }
 function download(name,text){
   const a=document.createElement("a");
@@ -681,7 +647,7 @@ function applyResults(){
   $("#dailyOut").textContent=textFrom(dataOf("dailyText"))||"Teks rekap harian kosong / belum termuat.";
   renderRecap(dataOf("recap"));
   renderMaster(dataOf("master"));
-  if(dataOf("search")!==null)renderSearch(dataOf("search"),$("#searchQ").value.trim()||"Sipandu");
+  if(dataOf("search")!==null&&!$("#searchQ").value.trim())renderSearch(dataOf("search"),"Sipandu");
   renderEndpoints();
 }
 
@@ -694,19 +660,8 @@ function bindCards(root,overrideList){
     if(obj)openDetail(obj,kind);
   });
 }
-async function openDetail(obj,kind){
-  const id=F.id(obj);
-  showModal(obj,kind,null,"Memuat detail dari API…");
-  if(state.mode!=="live"||!id){showModal(obj,kind,obj,state.mode==="demo"?"Mode Demo — detail contoh dari data kartu.":state.mode==="snapshot"?"Mode Snapshot — detail dari data.json, bukan panggilan API langsung.":"Kartu ini tidak membawa id, jadi detail endpoint tidak dipanggil.");return}
-  const key=kind==="inv"?"invOne":"eventOne";
-  const path=(kind==="inv"?"/api/v1/invitations/":"/api/v1/events/")+encodeURIComponent(id);
-  try{
-    const r=await apiGet(path);
-    state.results[key]={...r,path};
-    renderEndpoints();
-    showModal(obj,kind,r.status===200?unwrap(r.body):obj,
-      "GET "+path+" → HTTP "+r.status+" · "+r.ms+" ms");
-  }catch(e){showModal(obj,kind,obj,"Gagal memuat detail: "+e.message)}
+function openDetail(obj,kind){
+  showModal(obj,kind,obj,"Detail dari snapshot data.json.");
 }
 function showModal(base,kind,detail,note){
   const o=(detail&&typeof detail==="object"&&!Array.isArray(detail))?{...base,...detail}:base;
@@ -729,89 +684,11 @@ $("#modalClose").onclick=closeModal;
 $("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-/* ---------------- muat semua endpoint ---------------- */
 function showAlert(html,kind){
   const a=$("#alertBox");
   if(!html){a.className="alert";a.innerHTML="";return}
   a.className="alert show "+(kind||"err");a.innerHTML=html;
 }
-async function loadAll(){
-  if(!baseURL()){showAlert("<b>Alamat API belum diisi.</b> Isi alamat server SIJAKA (mis. https://sijaka.contoh.go.id), atau tekan <b>Lihat Mode Demo</b> untuk melihat tampilannya dulu.");$("#baseUrl").focus();return}
-  if(!$("#apiKey").value.trim()){showAlert("<b>Kunci API belum diisi.</b> Buat kunci di tab Master aplikasi SIJAKA, lalu tempel di kolom Kunci API.");$("#apiKey").focus();return}
-  state.mode="live";$("#demoBanner").classList.remove("show");$("#snapshotBanner").classList.remove("show");showAlert("");
-  setStatus("load","Memuat…");
-  $("#loadBtn").disabled=true;$("#loadBtn").textContent="Memuat 11 endpoint…";
-  $("#todayList").innerHTML=skelHTML(2);
-  $("#eventGrid").innerHTML=skelHTML(3);$("#invGrid").innerHTML=skelHTML(3);
-  const defs=endpointDefs().filter(d=>!d.detail);
-  const settled=await Promise.allSettled(defs.map(d=>apiGet(d.path,d.query).then(r=>({d,r}))));
-  let netFail=0,authFail=0;
-  settled.forEach((s,i)=>{
-    const d=defs[i];
-    if(s.status==="fulfilled"){state.results[d.key]=s.value.r;if(s.value.r.status===401)authFail++}
-    else{netFail++;state.results[d.key]={status:0,ms:null,body:{error:{code:"network",message:String(s.reason&&s.reason.message||s.reason)}}}}
-  });
-  applyResults();
-  const ok=defs.filter(d=>state.results[d.key].status===200).length;
-  $("#loadBtn").disabled=false;$("#loadBtn").textContent="Muat Ulang Semua Data";
-  if(ok===defs.length){setStatus("ok","Terhubung · "+ok+" endpoint");toast("Semua endpoint berhasil dimuat")}
-  else if(authFail){setStatus("err","Kunci ditolak (401)");
-    showAlert("<b>HTTP 401 — kunci API tidak dikenal atau sudah dicabut.</b> Periksa kunci dari tab Master SIJAKA (kunci hanya ditampilkan sekali saat dibuat; bila hilang, buat kunci baru).")}
-  else if(netFail===defs.length){setStatus("err","Tidak terjangkau");
-    showAlert("<b>API tidak terjangkau dari browser ini.</b> Penyebab tersering: alamat server salah, server SIJAKA belum di-hosting dengan alamat publik, atau CORS belum mengizinkan domain GitHub Pages ini. Prototipe SIJAKA di Muse memang belum punya alamat HTTP publik — halaman ini siap dipakai begitu SIJAKA di-hosting di server sendiri. Sementara itu, <b>Mode Demo</b> menampilkan contoh tampilannya.")}
-  else{setStatus("err","Sebagian gagal");showAlert("<b>"+ok+" dari "+defs.length+" endpoint berhasil.</b> Lihat status per endpoint di Penjelajah Endpoint di bawah.","info")}
-  savePrefs();
-}
-function savePrefs(){
-  try{
-    if($("#remember").checked)localStorage.setItem("sijaka-api-dashboard",JSON.stringify({base:$("#baseUrl").value,key:$("#apiKey").value}));
-    else localStorage.removeItem("sijaka-api-dashboard");
-  }catch{}
-}
-
-/* ---------------- mode demo (contoh, diberi label jelas) ---------------- */
-function demoData(){
-  const t=todayJakarta(),d=new Date(t+"T00:00:00+07:00");
-  const plus=n=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
-  const ev=[
-    {id:"demo-1",title:"Kick Off Masjid Ramah Musafir",date:t,startTime:"13.00",endTimeUntilDone:true,venue:"Masjid Besar Soreang",pic:"Sekcam Soreang",category:"Keagamaan",status:"Terkonfirmasi"},
-    {id:"demo-2",title:"Bimbingan Teknis Penggunaan Aplikasi Sipandu Bedas",date:plus(1),startTime:"08.00",endTime:"12.00",venue:"Gedung Oryza Sativa",pic:"Operator Sipandu Bedas",category:"Bimtek",status:"Terkonfirmasi"},
-    {id:"demo-3",title:"Rapat Koordinasi Mingguan Kecamatan",date:plus(2),startTime:"09.00",endTime:"11.00",venue:"Aula Kantor Kecamatan Soreang",pic:"Camat Soreang",category:"Rapat",status:"Terjadwal"},
-    {id:"demo-4",title:"Monitoring dan Evaluasi Website Desa",date:plus(4),startTime:"08.30",endTimeUntilDone:true,venue:"10 desa se-Kecamatan Soreang",pic:"Seksi Pemerintahan",category:"Monev",status:"Terjadwal"},
-  ];
-  const inv=[
-    {id:"demo-s1",perihal:"Undangan Bimtek Sipandu Bedas",senderName:"DPMD Kabupaten Bandung",letterNumber:"005/…/DPMD",date:plus(1),startTime:"08.00",venue:"Gedung Oryza Sativa",status:"Terkonfirmasi"},
-    {id:"demo-s2",perihal:"Undangan Rapat Koordinasi Kecamatan",senderName:"Bagian Tata Pemerintahan",letterNumber:"005/…/Tapem",date:plus(2),startTime:"09.00",venue:"Aula Kecamatan",status:"Menunggu koreksi"},
-    {id:"demo-s3",perihal:"Undangan Kick Off Masjid Ramah Musafir",senderName:"KUA Kecamatan Soreang",letterNumber:"005/…/KUA",date:t,startTime:"13.00",venue:"Masjid Besar Soreang",status:"Terkonfirmasi"},
-  ];
-  const wrap=(data,extra)=>({status:200,ms:12,body:{data,meta:{readOnly:true,timezone:"Asia/Jakarta",version:"v1",demo:true,...(extra||{})}}});
-  return{
-    health:wrap({status:"ok",service:"SIJAKA API",version:"v1",readOnly:true}),
-    today:wrap(ev.filter(e=>e.date===t)),
-    events:wrap(ev),invitations:wrap(inv),
-    recap:wrap({totalKegiatan:ev.length,totalSuratMasuk:inv.length,terkonfirmasi:3,menungguKoreksi:1,
-      perKategori:[{label:"Bimtek",total:1},{label:"Rapat",total:1},{label:"Keagamaan",total:1},{label:"Monev",total:1}],
-      perPengirim:[{label:"DPMD",total:1},{label:"Tapem",total:1},{label:"KUA",total:1}]}),
-    dailyText:wrap({text:"Assalamu'alaikum warahmatullahi wabarakatuh.\n\n*"+fmtDate(t)+"*\n\n"+ev.filter(e=>e.date===t).map(e=>"Waktu: "+timeRange(e)+" WIB\nAcara: "+e.title+"\nTempat: "+e.venue+"\nYang Melaksanakan: "+e.pic).join("\n\n")+"\n\nDemikian, terima kasih.\nSekcam Soreang\n\n[CONTOH MODE DEMO]"}),
-    weekly:wrap({text:ev.map(e=>fmtDate(e.date)+"\n  • "+timeRange(e)+" WIB — "+e.title+" @ "+e.venue).join("\n\n")+"\n\n[CONTOH MODE DEMO]"}),
-    master:wrap({organisasi:[{name:"Kecamatan Soreang"}],
-      kategori:[{name:"Rapat",color:"#2470c9"},{name:"Bimtek",color:"#ff6b35"},{name:"Monev",color:"#0e9594"},{name:"Keagamaan",color:"#ffb703"}],
-      pengirim:[{name:"DPMD Kabupaten Bandung"},{name:"Bagian Tata Pemerintahan"},{name:"KUA Kecamatan Soreang"}],
-      tempat:[{name:"Aula Kantor Kecamatan Soreang"},{name:"Gedung Oryza Sativa"},{name:"Masjid Besar Soreang"}],
-      unit:[{name:"Sekretariat"},{name:"Seksi Pemerintahan"},{name:"Seksi Trantibum"}]}),
-    search:wrap([inv[0],ev[1]]),
-  };
-}
-function loadDemo(){
-  state.mode="demo";state.results=demoData();
-  delete state.results.eventOne;delete state.results.invOne;
-  $("#demoBanner").classList.add("show");$("#snapshotBanner").classList.remove("show");showAlert("");
-  setStatus("ok","Mode Demo");
-  applyResults();
-  toast("Mode Demo aktif — ini data contoh");
-  document.querySelector("#hari-ini").scrollIntoView({behavior:"smooth"});
-}
-
 /* ---------------- mode snapshot (data.json di samping index.html) ----------------
    Untuk GitHub Pages tanpa alamat API: letakkan data.json hasil ekspor
    prototipe SIJAKA di folder yang sama. Halaman memuatnya otomatis —
@@ -835,63 +712,53 @@ async function loadSnapshot(){
     const whenTxt=when&&!isNaN(when)
       ?when.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+" WIB"
       :"waktu ekspor tidak tercatat";
+    state.snapshotDate=snap.generatedAt?String(snap.generatedAt).slice(0,10):todayJakarta();
     const b=$("#snapshotBanner");
     b.innerHTML="Mode Snapshot — menampilkan data SIJAKA per <b>"+esc(whenTxt)+"</b> dari berkas <b>data.json</b>, tanpa alamat API dan tanpa kunci. Data tidak berubah sampai data.json diganti dengan ekspor yang lebih baru.";
     b.classList.add("show");
     setStatus("ok","Snapshot · "+whenTxt);
+    $("#snapWhen").textContent=whenTxt;
     applyResults();
+    $("#snapEvents").textContent=state.events.length+" kegiatan";
+    $("#snapInv").textContent=state.invitations.length+" surat terkonfirmasi";
     return true;
   }catch{return false}
+}
+function snapshotMissing(){
+  setStatus("err","data.json tidak ditemukan");
+  $("#snapWhen").textContent="data.json tidak ditemukan";
+  showAlert("<b>Berkas data.json tidak ditemukan</b> di folder yang sama dengan halaman ini. Letakkan data.json hasil ekspor SIJAKA di samping index.html, lalu muat ulang halaman.");
+  $("#todayList").innerHTML=emptyHTML("Snapshot belum ada","Letakkan data.json di samping index.html.");
+  $("#eventGrid").innerHTML=emptyHTML("Snapshot belum ada","Daftar kegiatan akan muncul setelah data.json tersedia.");
+  $("#invGrid").innerHTML=emptyHTML("Snapshot belum ada","Daftar surat masuk akan muncul setelah data.json tersedia.");
+  renderEndpoints();
 }
 
 /* ---------------- inisialisasi ---------------- */
 (function init(){
-  const t=todayJakarta();
-  $("#dateInput").value=t;$("#monthInput").value=t.slice(0,7);
-  $("#todayBadge").textContent=fmtDate(t);
-  try{
-    const saved=JSON.parse(localStorage.getItem("sijaka-api-dashboard")||"null");
-    if(saved){$("#baseUrl").value=saved.base||"";$("#apiKey").value=saved.key||"";$("#remember").checked=true}
-    if(localStorage.getItem("sijaka-theme")==="dark")document.documentElement.dataset.theme="dark";
-  }catch{}
-  /* parameter URL opsional: ?api=https://… (kunci TIDAK pernah lewat URL) */
-  const p=new URLSearchParams(location.search);
-  if(p.get("api"))$("#baseUrl").value=p.get("api");
+  $("#todayBadge").textContent=fmtDate(todayJakarta());
+  try{if(localStorage.getItem("sijaka-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}
   renderEndpoints();
-  $("#todayList").innerHTML=emptyHTML("Belum terhubung","Isi alamat API + kunci API di atas, atau tekan Lihat Mode Demo.");
-  $("#eventGrid").innerHTML=emptyHTML("Belum ada data","Daftar kegiatan akan muncul di sini.");
-  $("#invGrid").innerHTML=emptyHTML("Belum ada data","Daftar surat masuk akan muncul di sini.");
+  $("#todayList").innerHTML=skelHTML(1);
+  $("#eventGrid").innerHTML=skelHTML(3);
+  $("#invGrid").innerHTML=skelHTML(3);
   renderRecap(null);
-  if(p.get("demo")==="1")loadDemo();
-  else if(typeof fetch==="function")loadSnapshot();
+  loadSnapshot().then(ok=>{if(!ok)snapshotMissing()});
 })();
-$("#connectForm").addEventListener("submit",e=>{e.preventDefault();loadAll()});
-$("#demoBtn").onclick=loadDemo;
 $("#eventFilter").addEventListener("input",()=>renderGrid($("#eventGrid"),state.events,"event",$("#eventFilter").value));
 $("#invFilter").addEventListener("input",()=>renderGrid($("#invGrid"),state.invitations,"inv",$("#invFilter").value));
-$("#searchForm").addEventListener("submit",async e=>{
+$("#searchForm").addEventListener("submit",e=>{
   e.preventDefault();
   const q=$("#searchQ").value.trim();if(!q){toast("Ketik kata kunci dulu");return}
-  if(state.mode==="demo"){renderSearch(demoData().search.body.data,q);toast("Mode Demo — hasil contoh");return}
-  if(state.mode==="snapshot"){
-    const all=[...state.events,...state.invitations];
-    renderSearch(all.filter(o=>JSON.stringify(o).toLowerCase().includes(q.toLowerCase())),q);
-    toast("Mode Snapshot — pencarian lokal di data.json");return}
-  if(!baseURL()||!$("#apiKey").value.trim()){showAlert("<b>Hubungkan API dulu</b> sebelum mencari, atau aktifkan Mode Demo.");return}
-  $("#searchResults").innerHTML=skelHTML(2);
-  try{
-    const r=await apiGet("/api/v1/search",{q});
-    state.results.search=r;renderEndpoints();
-    if(r.status===200)renderSearch(unwrap(r.body),q);
-    else $("#searchResults").innerHTML=emptyHTML("Pencarian gagal (HTTP "+r.status+")","Lihat respons lengkapnya di Penjelajah Endpoint.");
-  }catch(err){$("#searchResults").innerHTML=emptyHTML("Pencarian gagal",err.message)}
+  const all=[...state.events,...state.invitations];
+  renderSearch(all.filter(o=>JSON.stringify(o).toLowerCase().includes(q.toLowerCase())),q);
 });
 $$("[data-copy]").forEach(b=>b.onclick=async()=>{
   await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);toast("Teks disalin")});
 $("#downloadAll").onclick=()=>{
-  const all={};endpointDefs().forEach(d=>{if(state.results[d.key])all[d.path]=state.results[d.key].body});
+  const all={};endpointDefs().forEach(d=>{if(state.results[d.key])all[d.key]=state.results[d.key].body});
   if(!Object.keys(all).length){toast("Belum ada respons untuk diunduh");return}
-  download("sijaka-api-semua-endpoint.json",JSON.stringify(all,null,2));toast("Semua JSON diunduh")};
+  download("sijaka-snapshot-semua.json",JSON.stringify(all,null,2));toast("Semua JSON diunduh")};
 $("#themeBtn").onclick=()=>{
   const el=document.documentElement;
   el.dataset.theme=el.dataset.theme==="dark"?"light":"dark";
