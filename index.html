@@ -259,6 +259,7 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
         <dt>Snapshot per</dt><dd id="snapWhen">memuat…</dd>
         <dt>Kegiatan</dt><dd id="snapEvents">–</dd>
         <dt>Surat masuk</dt><dd id="snapInv">–</dd>
+        <dt>Cakupan</dt><dd id="snapCoverage">–</dd>
       </div>
       <div class="warn">Snapshot adalah potret data pada waktu ekspor. Surat atau kegiatan baru di SIJAKA tampil setelah <b>data.json</b> diganti dengan ekspor yang lebih baru.</div>
     </div>
@@ -806,6 +807,7 @@ async function loadSnapshot(){
     $("#snapWhen").textContent=whenTxt;
     applyResults();
     $("#snapEvents").textContent=state.events.length+" kegiatan";
+    $("#snapCoverage").textContent=(snap.coverage&&snap.coverage.eventsLabel)||"bulan berjalan + bulan berikutnya";
     $("#snapInv").textContent=state.invitations.length+" surat terkonfirmasi";
     return true;
   }catch{return false}
