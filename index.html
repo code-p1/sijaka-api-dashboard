@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIJAKA API — Dashboard Jadwal Kecamatan Soreang</title>
+<meta name="description" content="Dashboard baca-saja untuk menampilkan seluruh hasil API SIJAKA (/api/v1): kegiatan, surat masuk, agenda mingguan, rekap, data master, dan pencarian arsip Kecamatan Soreang.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1e3a'/%3E%3Cpath d='M18 3 7 18h6l-2 11 12-16h-6z' fill='%23ffb703'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0b1e3a; --navy2:#10294d; --ink:#13233d; --muted:#64748f;
+  --bg:#f6f3ec; --surface:#ffffff; --surface2:#fbf9f4; --line:#e7e0d2;
+  --mustard:#ffb703; --orange:#ff6b35; --red:#e63946; --teal:#0e9594;
+  --green:#1a936f; --violet:#6c5ce7; --blue:#2470c9;
+  --grad:linear-gradient(92deg,var(--orange),var(--red));
+  --shadow:0 18px 45px rgba(11,30,58,.12); --shadow-sm:0 6px 20px rgba(11,30,58,.08);
+  --r:24px; --r-sm:16px;
+}
+html[data-theme="dark"]{
+  --ink:#eef2f8; --muted:#9aa8bf; --bg:#0b0b12; --surface:#151927;
+  --surface2:#1a1f30; --line:#262c42; --shadow:0 18px 45px rgba(0,0,0,.45);
+  --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.02em;font-size:1.15rem}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--navy);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+nav.main{margin-left:auto;display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow-sm)}
+nav.main a{padding:7px 15px;border-radius:999px;font-size:.86rem;font-weight:700;color:var(--muted);white-space:nowrap;transition:.2s}
+nav.main a:hover{color:var(--ink);background:var(--surface2)}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;flex:none;transition:.2s}
+.icon-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.status-pill{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#b6bdca;flex:none}
+.dot.ok{background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)}
+.dot.err{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
+.dot.load{background:var(--mustard);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(255,183,3,.35),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(255,107,53,.35),transparent 60%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;border-radius:0 0 36px 36px}
+.hero-in{padding:52px 0 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:start}
+.eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.34em;text-transform:uppercase;color:var(--mustard)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.04;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 16px}
+.hero h1 .hl{color:var(--mustard)}
+.hero p.lead{color:#c9d6ec;max-width:56ch;font-size:1.02rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hbadge{font-size:.78rem;font-weight:800;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08)}
+.hbadge b{color:var(--mustard)}
+/* connection card */
+.connect{background:rgba(255,255,255,.97);color:var(--ink);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+html[data-theme="dark"] .connect{background:var(--surface)}
+.connect h2{font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:9px}
+.connect .sub{font-size:.85rem;color:var(--muted);margin:5px 0 16px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface2);outline:none;transition:.2s}
+.field input:focus{border-color:var(--orange);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 18%,transparent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-weight:900;border-radius:999px;padding:13px 22px;font-size:.92rem;transition:.2s;text-transform:uppercase;letter-spacing:.04em}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 26px rgba(230,57,70,.35);width:100%}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);width:100%}
+.btn-ghost:hover{border-color:var(--orange)}
+.btn-sm{padding:8px 16px;font-size:.8rem;width:auto}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:4px 0 14px;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--orange)}
+.warn{font-size:.8rem;background:#fff6e0;border:1px solid #f3d98b;color:#7a5b00;border-radius:13px;padding:10px 13px;margin-top:14px}
+html[data-theme="dark"] .warn{background:#2c2510;border-color:#5c4c14;color:#f3d98b}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-34px 0 8px;position:relative;z-index:5}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.stat .num{font-size:2.15rem;font-weight:900;color:var(--mustard);line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.04)}
+html[data-theme="dark"] .stat .num{color:var(--mustard)}
+.stat .lbl{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:7px}
+.stat .note{font-size:.82rem;color:var(--muted);margin-top:3px}
+/* ---------- sections ---------- */
+section.blk{padding:40px 0 6px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head .grow{flex:1;min-width:240px}
+.sec-head h2{font-size:clamp(1.45rem,3vw,2rem);font-weight:900;text-transform:uppercase;line-height:1.1;margin-top:7px}
+.sec-head h2 .hl{color:var(--orange)}
+.sec-head p{color:var(--muted);font-size:.93rem;margin-top:6px;max-width:70ch}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar input[type="search"],.toolbar input[type="date"],.toolbar input[type="month"]{padding:11px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);outline:none}
+.toolbar input:focus{border-color:var(--orange)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);padding:8px 16px;border-radius:999px;font-size:.84rem;font-weight:800;cursor:pointer;color:var(--muted);transition:.2s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:var(--shadow-sm);display:flex;gap:16px;transition:.22s;cursor:pointer;text-align:left;width:100%}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.dateblk{flex:none;width:66px;height:78px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e8f0fe;color:var(--blue)}
+.dateblk .d{font-size:1.55rem;font-weight:900;line-height:1}
+.dateblk .m{font-size:.68rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.dateblk.c0{background:#e8f0fe;color:#2470c9}.dateblk.c1{background:#ffe9e2;color:#d9480f}
+.dateblk.c2{background:#e3f6f0;color:#0b7a5c}.dateblk.c3{background:#f1eaff;color:#5b4bc4}
+.dateblk.c4{background:#fff3cf;color:#96690a}.dateblk.c5{background:#ffe3ec;color:#c2255c}
+.card .body{min-width:0;flex:1}
+.card h3{font-size:1rem;font-weight:850;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:.84rem;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta svg{flex:none;opacity:.75}
+.tag{display:inline-block;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);margin-bottom:8px}
+.tag.live{background:var(--grad);color:#fff;border-color:transparent}
+.tag.ok{background:#e3f6f0;color:#0b7a5c;border-color:#bfe9da}
+.tag.warn2{background:#fff3cf;color:#96690a;border-color:#f0dfa8}
+/* timeline */
+.timeline{display:grid;gap:14px}
+.tl-item{display:grid;grid-template-columns:110px 22px 1fr;gap:14px;align-items:start}
+.tl-time{text-align:right;font-weight:900;font-size:.95rem;padding-top:18px}
+.tl-time small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.tl-rail{position:relative;align-self:stretch}
+.tl-rail::before{content:"";position:absolute;left:50%;top:0;bottom:-14px;width:3px;transform:translateX(-50%);background:var(--line);border-radius:3px}
+.tl-item:last-child .tl-rail::before{bottom:auto;height:34px}
+.tl-dot{position:absolute;left:50%;top:22px;width:15px;height:15px;border-radius:50%;transform:translateX(-50%);background:var(--surface);border:4px solid var(--orange);z-index:2}
+.tl-dot.live{background:var(--mustard);box-shadow:0 0 0 6px color-mix(in srgb,var(--mustard) 30%,transparent)}
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:24px}
+pre.textout{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,monospace;font-size:.9rem;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r-sm);padding:18px;max-height:460px;overflow:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface2);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px}
+.kpi .n{font-size:1.7rem;font-weight:900;color:var(--orange)}
+.kpi .l{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.bars{display:grid;gap:11px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,220px) 1fr 52px;gap:12px;align-items:center;font-size:.88rem}
+.bar-track{height:13px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mustard),var(--orange));min-width:4px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar-val{font-weight:900;text-align:right}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.master-group{margin-bottom:18px}
+.master-group h4{font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:.85rem;font-weight:700;background:var(--surface2);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+.pill i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+/* endpoint explorer */
+.ep{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden}
+.ep-head{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;width:100%;background:none;border:none;text-align:left;flex-wrap:wrap}
+.method{font-size:.72rem;font-weight:900;letter-spacing:.1em;background:#e3f6f0;color:#0b7a5c;padding:5px 11px;border-radius:8px}
+.ep-path{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:.93rem;word-break:break-all}
+.ep-desc{color:var(--muted);font-size:.85rem;flex:1;min-width:180px}
+.http{font-size:.78rem;font-weight:900;padding:5px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.http.s2{background:#e3f6f0;color:#0b7a5c;border-color:#bfe9da}
+.http.s4{background:#fff3cf;color:#96690a;border-color:#f0dfa8}
+.http.s5,.http.s0{background:#ffe3e3;color:#b02a2a;border-color:#f5c2c2}
+.ep-body{display:none;border-top:1px solid var(--line);padding:18px 20px}
+.ep.open .ep-body{display:block}
+.ep-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+pre.json{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0b1e3a;color:#dbe7fa;border-radius:var(--r-sm);padding:18px;max-height:480px;overflow:auto;line-height:1.6}
+.j-key{color:#ffd166}.j-str{color:#8ce99a}.j-num{color:#74c0fc}.j-bool{color:#ffa8a8}
+/* states */
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:42px 24px;text-align:center;color:var(--muted);background:var(--surface)}
+.empty b{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:6px}
+.skel{border-radius:28px;height:118px;background:linear-gradient(100deg,var(--surface) 40%,var(--surface2) 50%,var(--surface) 60%);background-size:200% 100%;animation:shim 1.2s infinite;border:1px solid var(--line)}
+@keyframes shim{to{background-position:-200% 0}}
+.alert{display:none;border-radius:var(--r);padding:18px 22px;margin-top:22px;font-size:.93rem;border:1px solid}
+.alert.show{display:block}
+.alert.err{background:#fff0f0;border-color:#f5c2c2;color:#7a1f1f}
+.alert.info{background:#eaf2fe;border-color:#c3d9f8;color:#173f6e}
+html[data-theme="dark"] .alert.err{background:#2c1414;color:#ffb3b3}
+html[data-theme="dark"] .alert.info{background:#12233d;color:#bcd6fb}
+.demo-banner{display:none;margin-top:22px;background:linear-gradient(92deg,#fff3cf,#ffe9e2);border:1px solid #f0dfa8;color:#7a5b00;border-radius:var(--r);padding:15px 22px;font-weight:700;font-size:.93rem}
+.demo-banner.show{display:block}
+html[data-theme="dark"] .demo-banner{background:#2c2510;color:#f3d98b}
+/* modal + toast */
+.modal-bg{position:fixed;inset:0;background:rgba(6,14,28,.62);backdrop-filter:blur(4px);z-index:90;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-bg.show{display:flex}
+.modal{background:var(--surface);width:min(760px,100%);max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:28px;animation:up .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:720px){.modal-bg{align-items:center;padding:24px}.modal{border-radius:28px}}
+.modal h3{font-size:1.3rem;font-weight:900;line-height:1.3;padding-right:44px}
+.modal .x{float:right}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:9px 16px;margin:18px 0;font-size:.93rem}
+.kv dt{color:var(--muted);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;padding-top:2px}
+.kv dd{word-break:break-word}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:800;font-size:.9rem;padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);z-index:120;transition:.35s;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+footer{margin-top:64px;background:var(--navy);color:#c9d6ec;border-radius:36px 36px 0 0}
+.foot-in{padding:40px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+footer h3{color:#fff;font-size:1.15rem;font-weight:900}
+footer p{font-size:.9rem;margin-top:8px;max-width:58ch}
+footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;font-size:.85em}
+.foot-links{display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.foot-links a:hover{color:var(--mustard)}
+.copyright{border-top:1px solid rgba(255,255,255,.14);padding:16px 0;font-size:.83rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* responsive */
+@media(max-width:1020px){
+  nav.main{display:none}
+  .hero-in{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .two-col,.foot-in{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  .hero-in{padding:36px 0 58px}
+  .stats{grid-template-columns:1fr 1fr;gap:11px;margin-top:-40px}
+  .stat{padding:15px}.stat .num{font-size:1.55rem}
+  .grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:64px 18px 1fr;gap:9px}
+  .tl-time{font-size:.82rem}
+  .kv{grid-template-columns:1fr}.kv dt{padding-top:8px}
+  .bar-row{grid-template-columns:96px 1fr 42px}
+  .status-pill span.lbl{display:none}
+  .card{padding:16px;border-radius:22px}
+  .dateblk{width:56px;height:68px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#atas" aria-label="SIJAKA API">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2 6 18h6l-2 12L23 13h-6z" fill="#ffb703"/></svg></span>
+      <span>SIJAKA<small>Kecamatan Soreang</small></span>
+    </a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="#hari-ini">Hari Ini</a><a href="#mingguan">Mingguan</a><a href="#kegiatan">Kegiatan</a>
+      <a href="#surat">Surat Masuk</a><a href="#rekap">Rekap</a><a href="#master">Master</a><a href="#endpoint">Endpoint</a>
+    </nav>
+    <span class="status-pill" id="statusPill"><span class="dot" id="statusDot"></span><span class="lbl" id="statusText">Belum terhubung</span></span>
+    <button class="icon-btn" id="themeBtn" title="Mode gelap / terang" aria-label="Ganti tema">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="atas">
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow">Sistem Informasi Jadwal Kecamatan</div>
+      <h1>Seluruh Jadwal,<br><span class="hl">Satu Layar.</span></h1>
+      <p class="lead">Dashboard baca-saja yang menampilkan <b>semua hasil API SIJAKA</b> — kegiatan hari ini, agenda mingguan, daftar kegiatan, surat masuk, rekap bulanan, teks rekap harian, data master, dan pencarian arsip — langsung dari endpoint <b>/api/v1</b> dengan kunci API Anda.</p>
+      <div class="hero-badges">
+        <span class="hbadge"><b>11</b> endpoint GET</span>
+        <span class="hbadge">Baca-saja · tanpa input/ubah</span>
+        <span class="hbadge">Zona waktu <b>Asia/Jakarta</b></span>
+        <span class="hbadge" id="todayBadge">—</span>
+      </div>
+    </div>
+
+    <form class="connect" id="connectForm">
+      <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Hubungkan ke API SIJAKA</h2>
+      <p class="sub">Isi alamat server SIJAKA dan kunci API dari tab <b>Master</b> di aplikasi SIJAKA, lalu muat semua data sekaligus.</p>
+      <div class="field">
+        <label for="baseUrl">Alamat API (Base URL)</label>
+        <input id="baseUrl" type="url" inputmode="url" placeholder="https://sijaka.contoh.go.id" autocomplete="url">
+      </div>
+      <div class="field">
+        <label for="apiKey">Kunci API</label>
+        <input id="apiKey" type="password" placeholder="Tempel kunci API dari tab Master" autocomplete="off">
+      </div>
+      <div class="row2">
+        <div class="field"><label for="dateInput">Tanggal acuan</label><input id="dateInput" type="date"></div>
+        <div class="field"><label for="monthInput">Bulan rekap</label><input id="monthInput" type="month"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="remember"> Ingat alamat &amp; kunci di browser ini saja (localStorage perangkat ini)</label>
+      <button class="btn btn-grad" type="submit" id="loadBtn">Muat Semua Data API</button>
+      <div style="height:10px"></div>
+      <button class="btn btn-ghost" type="button" id="demoBtn">Lihat Mode Demo</button>
+      <div class="warn"><b>Penting:</b> jangan pernah menulis kunci API di dalam file ini atau mengunggahnya ke GitHub. Kunci hanya diketik di halaman ini dan dikirim sebagai header <code>X-API-Key</code> ke server SIJAKA Anda.</div>
+    </form>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="stats" aria-label="Ringkasan">
+    <div class="stat"><div class="num" id="stToday">–</div><div class="lbl">Kegiatan Hari Ini</div><div class="note" id="stTodayNote">dari events/today</div></div>
+    <div class="stat"><div class="num" id="stEvents">–</div><div class="lbl">Total Kegiatan</div><div class="note">dari events</div></div>
+    <div class="stat"><div class="num" id="stInv">–</div><div class="lbl">Surat Masuk</div><div class="note">dari invitations</div></div>
+    <div class="stat"><div class="num" id="stEp">0/11</div><div class="lbl">Endpoint Berhasil</div><div class="note" id="stEpNote">semua GET /api/v1</div></div>
+  </div>
+
+  <div class="alert err" id="alertBox" role="alert"></div>
+  <div class="demo-banner" id="snapshotBanner"></div>
+  <div class="demo-banner" id="demoBanner">Mode Demo aktif — data di bawah adalah <b>contoh tampilan</b>, bukan data asli Kecamatan Soreang. Hubungkan alamat API + kunci API untuk menampilkan data sebenarnya.</div>
+
+  <!-- HARI INI -->
+  <section class="blk" id="hari-ini">
+    <div class="sec-head"><div class="grow">
+      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/events/today</div>
+      <h2>Kegiatan <span class="hl">Hari Ini</span></h2>
+      <p id="todaySub">Linimasa kegiatan pada tanggal acuan, urut jam mulai. Label “s.d. Selesai” ditampilkan persis seperti tertulis di surat.</p>
+    </div></div>
+    <div class="timeline" id="todayList"></div>
+  </section>
+
+  <!-- MINGGUAN -->
+  <section class="blk" id="mingguan">
+    <div class="sec-head"><div class="grow">
+      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/agenda/weekly</div>
+      <h2>Agenda <span class="hl">Mingguan</span></h2>
+      <p>Agenda satu minggu siap dibagikan ke grup atau ditempel di papan pengumuman.</p>
+    </div>
+    <div class="toolbar"><button class="btn btn-ghost btn-sm" data-copy="weeklyOut">Salin teks</button></div></div>
+    <div class="panel"><pre class="textout" id="weeklyOut">Belum ada data. Hubungkan API atau aktifkan Mode Demo.</pre></div>
+  </section>
+
+  <!-- KEGIATAN -->
+  <section class="blk" id="kegiatan">
+    <div class="sec-head"><div class="grow">
+      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/events · /events/{id}</div>
+      <h2>Semua <span class="hl">Kegiatan</span></h2>
+      <p>Klik kartu untuk memuat detail kegiatan dari endpoint <code>events/{id}</code>.</p>
+    </div>
+    <div class="toolbar"><input type="search" id="eventFilter" placeholder="Saring kegiatan…" aria-label="Saring kegiatan"></div></div>
+    <div class="grid" id="eventGrid"></div>
+  </section>
+
+  <!-- SURAT -->
+  <section class="blk" id="surat">
+    <div class="sec-head"><div class="grow">
+      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/invitations · /invitations/{id}</div>
+      <h2>Surat <span class="hl">Masuk</span></h2>
+      <p>Undangan yang masuk ke SIJAKA. Klik kartu untuk detail surat dari endpoint <code>invitations/{id}</code>.</p>
+    </div>
+    <div class="toolbar"><input type="search" id="invFilter" placeholder="Saring surat / pengirim…" aria-label="Saring surat masuk"></div></div>
+    <div class="grid" id="invGrid"></div>
+  </section>
+
+  <!-- REKAP -->
+  <section class="blk" id="rekap">
+    <div class="sec-head"><div class="grow">
+      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/recap · /recap/daily-text</div>
+      <h2>Rekap <span class="hl">Bulanan</span></h2>
+      <p>Ringkasan bulan terpilih beserta teks rekap harian siap dibagikan.</p>
+    </div>
+    <div class="toolbar"><button class="btn btn-ghost btn-sm" data-copy="dailyOut">Salin teks harian</button></div></div>
+    <div class="two-col">
+      <div class="panel">
+        <div class="kpis" id="recapKpis"></div>
+        <div class="bars" id="recapBars"></div>
+        <div id="recapEmpty"></div>
+      </div>
+      <div class="panel">
+        <h3 style="font-weight:900;margin-bottom:12px">Teks Rekap Harian</h3>
+        <pre class="textout" id="dailyOut">Belum ada data.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER + SEARCH -->
+  <section class="blk" id="master">
+    <div class="sec-head"><div class="grow">
+      <div class="eyebrow" style="color:var(--orange)">GET /api/v1/master · /search</div>
+      <h2>Data Master &amp; <span class="hl">Pencarian</span></h2>
+      <p>Organisasi, kategori, pengirim, tempat, dan unit dari endpoint master; pencarian arsip surat &amp; kegiatan.</p>
+    </div></div>
+    <div class="two-col">
+      <div class="panel" id="masterPanel"><div class="empty"><b>Belum ada data master</b>Hubungkan API atau aktifkan Mode Demo.</div></div>
+      <div class="panel">
+        <form class="toolbar" id="searchForm" style="margin-bottom:16px">
+          <input type="search" id="searchQ" placeholder="Kata kunci arsip, mis. Sipandu" style="flex:1;min-width:180px" aria-label="Kata kunci pencarian arsip">
+          <button class="btn btn-grad btn-sm" type="submit" style="width:auto">Cari di API</button>
+        </form>
+        <div id="searchResults"><div class="empty"><b>Pencarian arsip</b>Ketik kata kunci lalu tekan Cari — hasilnya diambil dari <code>GET /api/v1/search</code>.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENDPOINT EXPLORER -->
+  <section class="blk" id="endpoint">
+    <div class="sec-head"><div class="grow">
+      <div class="eyebrow" style="color:var(--orange)">Semua respons apa adanya</div>
+      <h2>Penjelajah <span class="hl">Endpoint</span></h2>
+      <p>Ke-11 endpoint GET /api/v1 beserta status HTTP, waktu respons, dan JSON lengkapnya. Tidak ada yang disembunyikan — salin atau unduh per endpoint.</p>
+    </div>
+    <div class="toolbar"><button class="btn btn-ghost btn-sm" id="downloadAll">Unduh semua JSON</button></div></div>
+    <div style="display:grid;gap:14px" id="epList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <h3>SIJAKA — Sistem Informasi Jadwal Kecamatan</h3>
+        <p>Halaman ini statis (satu file <code>index.html</code>) dan aman di-hosting di GitHub Pages. Data tidak disimpan di halaman ini; setiap pemuatan mengambil langsung dari API SIJAKA yang bersifat baca-saja — halaman ini tidak bisa menginput, mengubah, atau menghapus apa pun.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#hari-ini">Kegiatan Hari Ini</a><a href="#mingguan">Agenda Mingguan</a>
+        <a href="#kegiatan">Semua Kegiatan</a><a href="#surat">Surat Masuk</a>
+        <a href="#rekap">Rekap Bulanan</a><a href="#endpoint">Penjelajah Endpoint</a>
+      </div>
+    </div>
+    <div class="copyright"><span>Kecamatan Soreang · Kabupaten Bandung</span><span>API /api/v1 · Asia/Jakarta · GET saja</span></div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="icon-btn x" id="modalClose" aria-label="Tutup">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ================================================================
+   SIJAKA API Dashboard — satu file statis untuk GitHub Pages.
+   Mengambil SEMUA endpoint GET /api/v1 SIJAKA dengan header
+   X-API-Key. Tidak ada kunci yang tertanam di file ini.
+   ================================================================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function todayJakarta(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function fmtDate(v){
+  if(!v)return"";
+  const d=new Date(String(v).length<=10?String(v)+"T00:00:00+07:00":v);
+  if(isNaN(d))return String(v);
+  return DAYS[d.getDay()]+", "+d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear();
+}
+function dateParts(v){
+  const d=new Date(String(v||"").length<=10?String(v)+"T00:00:00+07:00":v);
+  if(isNaN(d))return{d:"–",m:""};
+  return{d:d.getDate(),m:MONTHS[d.getMonth()]+" "+String(d.getFullYear()).slice(2)};
+}
+let toastT;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
+
+/* ---- pembaca field yang toleran terhadap variasi nama field API ---- */
+function unwrap(body){return body&&typeof body==="object"&&"data"in body?body.data:body}
+function asArray(data){
+  if(Array.isArray(data))return data;
+  if(data&&typeof data==="object"){
+    for(const k of["items","events","invitations","results","list","rows","data"])if(Array.isArray(data[k]))return data[k];
+    for(const k of Object.keys(data))if(Array.isArray(data[k]))return data[k];
+  }
+  return[];
+}
+function pick(o,keys){
+  if(!o||typeof o!=="object")return"";
+  for(const k of keys){const v=o[k];if(v!==undefined&&v!==null&&v!=="")return typeof v==="object"?(v.name||v.nama||v.label||v.title||""):v}
+  return"";
+}
+const F={
+  id:o=>pick(o,["id","eventId","invitationId","uuid"]),
+  title:o=>pick(o,["title","perihal","subject","acara","kegiatan","name","nama","eventTitle"])||"(tanpa judul)",
+  date:o=>pick(o,["date","tanggal","eventDate","startDate","startsAt","start_at","tanggalKegiatan","tanggalAcara","receivedAt","tanggalTerima","createdAt"]),
+  endDate:o=>pick(o,["endDate","eventEndDate","tanggalSelesai","endsAt"]),
+  start:o=>pick(o,["startTimeLabel","startTime","jamMulai","waktuMulai","time","waktu","jam"]),
+  end:o=>o&&(o.endTimeUntilDone||o.untilDone)?"s.d. Selesai":pick(o,["endTimeLabel","endLabel","endTime","jamSelesai","waktuSelesai"]),
+  place:o=>pick(o,["venueName","venue","tempat","location","lokasi","place"]),
+  person:o=>pick(o,["picName","pic","pelaksana","yangMelaksanakan","organizer","penanggungJawab","assignee"]),
+  sender:o=>pick(o,["senderName","sender","pengirim","asalSurat","instansi","from"]),
+  category:o=>pick(o,["categoryName","category","kategori"]),
+  status:o=>pick(o,["statusLabel","status","state"]),
+  number:o=>pick(o,["letterNumber","nomorSurat","number","nomor","noSurat"]),
+};
+function timeRange(o){const a=F.start(o),b=F.end(o);return a?(b?a+" – "+b:String(a)):""}
+function isLive(o){
+  const d=String(F.date(o)).slice(0,10);if(d!==todayJakarta())return false;
+  const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+  const mins=now.getHours()*60+now.getMinutes();
+  const parse=t=>{const m=String(t).match(/(\d{1,2})[.:](\d{2})/);return m?+m[1]*60+ +m[2]:null};
+  const s=parse(F.start(o)),e=o&&(o.endTimeUntilDone||o.untilDone)?960:parse(F.end(o));
+  return s!==null&&mins>=s&&(e===null||mins<=e);
+}
+const ico={
+  clock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  user:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  mail:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  cal:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+};
+function tagFor(o){
+  if(isLive(o))return'<span class="tag live">Berlangsung</span>';
+  const s=String(F.status(o)).toLowerCase();
+  if(/selesai|done|terkonfirmasi|confirmed|hadir/.test(s))return'<span class="tag ok">'+esc(F.status(o))+"</span>";
+  if(/tunggu|pending|koreksi|baru|menunggu/.test(s))return'<span class="tag warn2">'+esc(F.status(o))+"</span>";
+  const c=F.category(o);return c?'<span class="tag">'+esc(c)+"</span>":"";
+}
+function cardHTML(o,kind,i){
+  const p=dateParts(F.date(o)),meta=[];
+  if(timeRange(o))meta.push("<span>"+ico.clock+esc(timeRange(o))+" WIB</span>");
+  if(F.place(o))meta.push("<span>"+ico.pin+esc(F.place(o))+"</span>");
+  if(kind==="inv"&&F.sender(o))meta.push("<span>"+ico.mail+esc(F.sender(o))+"</span>");
+  if(kind!=="inv"&&F.person(o))meta.push("<span>"+ico.user+esc(F.person(o))+"</span>");
+  if(F.number(o))meta.push("<span>No. "+esc(F.number(o))+"</span>");
+  const end=F.endDate(o),range=end&&String(end).slice(0,10)!==String(F.date(o)).slice(0,10)?" s.d. "+fmtDate(end):"";
+  return '<button class="card" data-kind="'+kind+'" data-idx="'+i+'">'
+    +'<span class="dateblk c'+(i%6)+'"><span class="d">'+p.d+'</span><span class="m">'+p.m+"</span></span>"
+    +'<span class="body">'+tagFor(o)+"<h3>"+esc(F.title(o))+"</h3>"
+    +'<span class="meta"><span>'+ico.cal+esc(fmtDate(F.date(o))+range)+"</span>"+meta.join("")+"</span>"
+    +"</span></button>";
+}
+function emptyHTML(t,s){return '<div class="empty"><b>'+esc(t)+"</b>"+esc(s)+"</div>"}
+function skelHTML(n){return Array.from({length:n},()=>'<div class="skel"></div>').join("")}
+function jsonHTML(v){
+  return esc(JSON.stringify(v,null,2))
+    .replace(/&quot;([^&]+?)&quot;:/g,'<span class="j-key">"$1"</span>:')
+    .replace(/: &quot;(.*?)&quot;/g,': <span class="j-str">"$1"</span>')
+    .replace(/: (-?\d[\d.]*)/g,': <span class="j-num">$1</span>')
+    .replace(/: (true|false|null)/g,': <span class="j-bool">$1</span>');
+}
+
+/* ---------------- definisi 11 endpoint ---------------- */
+function endpointDefs(){
+  const date=$("#dateInput").value||todayJakarta();
+  const month=$("#monthInput").value||date.slice(0,7);
+  const q=$("#searchQ").value.trim();
+  return[
+    {key:"health",   path:"/api/v1/health",            desc:"Status API & versi"},
+    {key:"today",    path:"/api/v1/events/today",      desc:"Kegiatan pada tanggal acuan", query:{date}},
+    {key:"events",   path:"/api/v1/events",            desc:"Daftar semua kegiatan", query:{limit:"200"}},
+    {key:"eventOne", path:"/api/v1/events/{id}",       desc:"Detail satu kegiatan (klik kartu kegiatan)", detail:true},
+    {key:"invitations",path:"/api/v1/invitations",     desc:"Daftar surat / undangan masuk", query:{limit:"200"}},
+    {key:"invOne",   path:"/api/v1/invitations/{id}",  desc:"Detail satu surat masuk (klik kartu surat)", detail:true},
+    {key:"recap",    path:"/api/v1/recap",             desc:"Rekap bulanan", query:{month}},
+    {key:"dailyText",path:"/api/v1/recap/daily-text",  desc:"Teks rekap harian siap dibagikan", query:{date}},
+    {key:"weekly",   path:"/api/v1/agenda/weekly",     desc:"Agenda mingguan", query:{date}},
+    {key:"master",   path:"/api/v1/master",            desc:"Data master: organisasi, kategori, pengirim, tempat, unit"},
+    {key:"search",   path:"/api/v1/search",            desc:"Pencarian arsip surat & kegiatan", query:{q:q||"Sipandu"}},
+  ];
+}
+const state={mode:"idle",results:{},events:[],invitations:[],today:[]};
+function baseURL(){
+  let b=$("#baseUrl").value.trim().replace(/\/+$/,"");
+  b=b.replace(/\/api\/v1$/,"").replace(/\/api$/,"");
+  return b;
+}
+async function apiGet(path,query){
+  const url=new URL(baseURL()+path);
+  Object.entries(query||{}).forEach(([k,v])=>{if(v!==""&&v!=null)url.searchParams.set(k,v)});
+  const t0=performance.now();
+  const res=await fetch(url.toString(),{method:"GET",headers:{"X-API-Key":$("#apiKey").value.trim(),"Accept":"application/json"}});
+  const ms=Math.round(performance.now()-t0);
+  let body=null;const text=await res.text();
+  try{body=JSON.parse(text)}catch{body={raw:text}}
+  /* bila server menolak parameter query (400), coba sekali tanpa parameter */
+  if(res.status===400&&query&&Object.keys(query).length)return apiGet(path,{});
+  return{status:res.status,ms,body,url:url.toString()};
+}
+
+/* ---------------- render per bagian ---------------- */
+function setStatus(kind,text){
+  $("#statusDot").className="dot"+(kind?" "+kind:"");
+  $("#statusText").textContent=text;
+}
+function renderToday(list){
+  state.today=list;
+  $("#stToday").textContent=list.length;
+  $("#todaySub").textContent="Linimasa "+fmtDate($("#dateInput").value||todayJakarta())+" — "+list.length+" kegiatan, urut jam mulai. Klik kartu untuk detail.";
+  $("#todayList").innerHTML=list.length?list.map((o,i)=>
+    '<div class="tl-item"><div class="tl-time">'+esc(F.start(o)||"—")+"<small>"+esc(F.end(o)?(/^s\.d\./i.test(F.end(o))?F.end(o):"s.d. "+F.end(o)):"")+' WIB</small></div>'
+    +'<div class="tl-rail"><span class="tl-dot'+(isLive(o)?" live":"")+'"></span></div>'
+    +cardHTML(o,"event",state.events.indexOf(o)>=0?state.events.indexOf(o):i)+"</div>"
+  ).join(""):emptyHTML("Tidak ada kegiatan","Tidak ada kegiatan tercatat pada tanggal acuan ini.");
+  bindCards($("#todayList"));
+}
+function renderGrid(el,list,kind,filterText){
+  const q=(filterText||"").toLowerCase();
+  const shown=list.map((o,i)=>({o,i})).filter(({o})=>!q||JSON.stringify(o).toLowerCase().includes(q));
+  el.innerHTML=shown.length?shown.map(({o,i})=>cardHTML(o,kind,i)).join("")
+    :emptyHTML(q?"Tidak ada yang cocok":"Belum ada data",q?"Coba kata saring lain.":"Hubungkan API atau aktifkan Mode Demo.");
+  bindCards(el);
+}
+function textFrom(data,keys){
+  if(typeof data==="string")return data;
+  if(data&&typeof data==="object"){
+    for(const k of keys||["text","teks","agenda","content","message","dailyText","weekly"])if(typeof data[k]==="string"&&data[k].trim())return data[k];
+    const arr=asArray(data);
+    if(arr.length)return arr.map(o=>{
+      if(typeof o==="string")return o;
+      const head=pick(o,["day","hari","date","tanggal","label"]);
+      const items=asArray(o.events||o.items||o.kegiatan||[]);
+      const lines=items.map(e=>"  • "+(timeRange(e)?timeRange(e)+" WIB — ":"")+F.title(e)+(F.place(e)?" @ "+F.place(e):""));
+      return (head?fmtDate(head)==="Invalid Date"?head:fmtDate(head):"")+(lines.length?"\n"+lines.join("\n"):"");
+    }).filter(Boolean).join("\n\n");
+  }
+  return"";
+}
+function renderRecap(data){
+  const kpis=[],bars=[];
+  const walk=(obj,prefix,depth)=>{
+    if(!obj||typeof obj!=="object"||depth>2)return;
+    for(const[k,v]of Object.entries(obj)){
+      if(typeof v==="number"&&kpis.length<8&&!/id|year|tahun|month|bulan/i.test(k))
+        kpis.push({n:v,l:(prefix?prefix+" · ":"")+k.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/[_-]/g," ")});
+      else if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){
+        const rows=v.map(r=>({label:pick(r,["label","name","nama","category","kategori","sender","pengirim","pic","status"])||"—",
+                               val:Number(pick(r,["total","count","jumlah","value","n"]))||0})).filter(r=>r.val>0);
+        if(rows.length&&bars.length<14)bars.push(...rows.slice(0,10));
+      }
+      else if(v&&typeof v==="object"&&!Array.isArray(v))walk(v,k,depth+1);
+    }
+  };
+  walk(data,"",0);
+  $("#recapKpis").innerHTML=kpis.map(k=>'<div class="kpi"><div class="n">'+k.n.toLocaleString("id-ID")+'</div><div class="l">'+esc(k.l)+"</div></div>").join("");
+  const max=Math.max(1,...bars.map(b=>b.val));
+  $("#recapBars").innerHTML=bars.map(b=>
+    '<div class="bar-row"><span>'+esc(b.label)+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(b.val/max*100)+'%"></span></span><span class="bar-val">'+b.val+"</span></div>"
+  ).join("");
+  $("#recapEmpty").innerHTML=(kpis.length||bars.length)?"":emptyHTML("Rekap belum terisi","Angka rekap akan muncul di sini setelah API terhubung.");
+}
+function renderMaster(data){
+  const groups=[];
+  if(data&&typeof data==="object"){
+    for(const[k,v]of Object.entries(data)){
+      if(Array.isArray(v)&&v.length)groups.push({name:k,items:v});
+      else if(v&&typeof v==="object"&&!Array.isArray(v)){
+        const nm=pick(v,["name","nama","organization","organisasi"]);
+        if(nm)groups.push({name:k,items:[v]});
+      }
+    }
+  }
+  $("#masterPanel").innerHTML=groups.length?groups.map(g=>
+    '<div class="master-group"><h4>'+esc(g.name.replace(/([a-z])([A-Z])/g,"$1 $2"))+" · "+g.items.length+'</h4><div class="pills">'
+    +g.items.slice(0,60).map(it=>{
+        const nm=typeof it==="string"?it:pick(it,["name","nama","label","title","code","kode"])||JSON.stringify(it).slice(0,40);
+        const color=typeof it==="object"?pick(it,["color","warna"]):"";
+        return '<span class="pill">'+(color?'<i style="background:'+esc(color)+'"></i>':"")+esc(nm)+"</span>";
+      }).join("")+"</div></div>"
+  ).join(""):emptyHTML("Belum ada data master","Hubungkan API atau aktifkan Mode Demo.");
+}
+function renderSearch(data,q){
+  const list=asArray(data);
+  const inv=list.filter(o=>/invitation|surat|undangan/i.test(String(pick(o,["type","jenis","kind"]))));
+  const shown=list.length?list:[];
+  $("#searchResults").innerHTML=shown.length
+    ?'<p style="color:var(--muted);font-size:.88rem;margin-bottom:13px">'+shown.length+' hasil untuk “'+esc(q)+'”</p><div style="display:grid;gap:12px">'
+      +shown.slice(0,20).map((o,i)=>cardHTML(o,inv.includes(o)?"inv":"event",i)).join("")+"</div>"
+    :emptyHTML("Tidak ditemukan","Arsip tidak memuat kata “"+q+"”.");
+  bindCards($("#searchResults"),shown);
+}
+function renderEndpoints(){
+  const defs=endpointDefs();
+  $("#epList").innerHTML=defs.map(d=>{
+    const r=state.results[d.key];
+    const qs=d.query?"?"+new URLSearchParams(d.query).toString():"";
+    const http=r?'<span class="http s'+String(r.status)[0]+'">HTTP '+r.status+(r.ms!=null?" · "+r.ms+" ms":"")+"</span>"
+                :'<span class="http">'+(d.detail?"klik kartu untuk memuat":"belum dimuat")+"</span>";
+    return '<div class="ep" id="ep-'+d.key+'"><button class="ep-head" data-ep="'+d.key+'">'
+      +'<span class="method">GET</span><span class="ep-path">'+esc(d.path+qs)+'</span>'
+      +'<span class="ep-desc">'+esc(d.desc)+"</span>"+http+"</button>"
+      +'<div class="ep-body">'
+      +(r?'<div class="ep-actions"><button class="btn btn-ghost btn-sm" data-copyjson="'+d.key+'">Salin JSON</button>'
+           +'<button class="btn btn-ghost btn-sm" data-dljson="'+d.key+'">Unduh JSON</button></div>'
+           +'<pre class="json">'+jsonHTML(r.body)+"</pre>"
+         :'<p style="color:var(--muted);font-size:.9rem">'+(d.detail?"Endpoint detail dimuat saat Anda mengklik kartu kegiatan/surat — responsnya akan tampil di sini.":"Respons endpoint ini akan tampil di sini setelah data dimuat.")+"</p>")
+      +"</div></div>";
+  }).join("");
+  $$("[data-ep]").forEach(b=>b.onclick=()=>$("#ep-"+b.dataset.ep).classList.toggle("open"));
+  $$("[data-copyjson]").forEach(b=>b.onclick=async e=>{e.stopPropagation();
+    await navigator.clipboard.writeText(JSON.stringify(state.results[b.dataset.copyjson].body,null,2));toast("JSON disalin")});
+  $$("[data-dljson]").forEach(b=>b.onclick=e=>{e.stopPropagation();download(b.dataset.dljson+".json",JSON.stringify(state.results[b.dataset.dljson].body,null,2))});
+  const ok=defs.filter(d=>state.results[d.key]&&state.results[d.key].status===200).length;
+  $("#stEp").textContent=ok+"/11";$("#stEpNote").textContent=ok>=9?"2 detail dimuat saat kartu diklik":"semua GET /api/v1";
+}
+function download(name,text){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function applyResults(){
+  const R=state.results;
+  const dataOf=k=>R[k]&&R[k].status===200?unwrap(R[k].body):null;
+  state.events=asArray(dataOf("events"));
+  state.invitations=asArray(dataOf("invitations"));
+  renderToday(asArray(dataOf("today")));
+  renderGrid($("#eventGrid"),state.events,"event",$("#eventFilter").value);
+  renderGrid($("#invGrid"),state.invitations,"inv",$("#invFilter").value);
+  $("#stEvents").textContent=state.events.length;
+  $("#stInv").textContent=state.invitations.length;
+  $("#weeklyOut").textContent=textFrom(dataOf("weekly"))||"Agenda mingguan kosong / belum termuat.";
+  $("#dailyOut").textContent=textFrom(dataOf("dailyText"))||"Teks rekap harian kosong / belum termuat.";
+  renderRecap(dataOf("recap"));
+  renderMaster(dataOf("master"));
+  if(dataOf("search")!==null)renderSearch(dataOf("search"),$("#searchQ").value.trim()||"Sipandu");
+  renderEndpoints();
+}
+
+/* ---------------- detail (events/{id} & invitations/{id}) ---------------- */
+function bindCards(root,overrideList){
+  root.querySelectorAll(".card").forEach(c=>c.onclick=()=>{
+    const kind=c.dataset.kind,idx=+c.dataset.idx;
+    const list=overrideList||(kind==="inv"?state.invitations:state.events);
+    const obj=list[idx]||state.today[idx];
+    if(obj)openDetail(obj,kind);
+  });
+}
+async function openDetail(obj,kind){
+  const id=F.id(obj);
+  showModal(obj,kind,null,"Memuat detail dari API…");
+  if(state.mode!=="live"||!id){showModal(obj,kind,obj,state.mode==="demo"?"Mode Demo — detail contoh dari data kartu.":state.mode==="snapshot"?"Mode Snapshot — detail dari data.json, bukan panggilan API langsung.":"Kartu ini tidak membawa id, jadi detail endpoint tidak dipanggil.");return}
+  const key=kind==="inv"?"invOne":"eventOne";
+  const path=(kind==="inv"?"/api/v1/invitations/":"/api/v1/events/")+encodeURIComponent(id);
+  try{
+    const r=await apiGet(path);
+    state.results[key]={...r,path};
+    renderEndpoints();
+    showModal(obj,kind,r.status===200?unwrap(r.body):obj,
+      "GET "+path+" → HTTP "+r.status+" · "+r.ms+" ms");
+  }catch(e){showModal(obj,kind,obj,"Gagal memuat detail: "+e.message)}
+}
+function showModal(base,kind,detail,note){
+  const o=(detail&&typeof detail==="object"&&!Array.isArray(detail))?{...base,...detail}:base;
+  const rows=[
+    ["Tanggal",fmtDate(F.date(o))+(F.endDate(o)&&String(F.endDate(o)).slice(0,10)!==String(F.date(o)).slice(0,10)?" s.d. "+fmtDate(F.endDate(o)):"")],
+    ["Waktu",timeRange(o)?timeRange(o)+" WIB":""],
+    ["Tempat",F.place(o)],["Pelaksana / PIC",F.person(o)],
+    ["Pengirim",F.sender(o)],["Nomor surat",F.number(o)],
+    ["Kategori",F.category(o)],["Status",F.status(o)],["ID",F.id(o)],
+  ].filter(r=>r[1]);
+  $("#modalContent").innerHTML=tagFor(o)+'<h3 id="modalTitle">'+esc(F.title(o))+"</h3>"
+    +'<dl class="kv">'+rows.map(r=>"<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>").join("")+"</dl>"
+    +(note?'<p style="color:var(--muted);font-size:.86rem;margin-bottom:12px">'+esc(note)+"</p>":"")
+    +'<pre class="json">'+jsonHTML(detail??base)+"</pre>";
+  $("#modalBg").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){$("#modalBg").classList.remove("show");document.body.style.overflow=""}
+$("#modalClose").onclick=closeModal;
+$("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+/* ---------------- muat semua endpoint ---------------- */
+function showAlert(html,kind){
+  const a=$("#alertBox");
+  if(!html){a.className="alert";a.innerHTML="";return}
+  a.className="alert show "+(kind||"err");a.innerHTML=html;
+}
+async function loadAll(){
+  if(!baseURL()){showAlert("<b>Alamat API belum diisi.</b> Isi alamat server SIJAKA (mis. https://sijaka.contoh.go.id), atau tekan <b>Lihat Mode Demo</b> untuk melihat tampilannya dulu.");$("#baseUrl").focus();return}
+  if(!$("#apiKey").value.trim()){showAlert("<b>Kunci API belum diisi.</b> Buat kunci di tab Master aplikasi SIJAKA, lalu tempel di kolom Kunci API.");$("#apiKey").focus();return}
+  state.mode="live";$("#demoBanner").classList.remove("show");$("#snapshotBanner").classList.remove("show");showAlert("");
+  setStatus("load","Memuat…");
+  $("#loadBtn").disabled=true;$("#loadBtn").textContent="Memuat 11 endpoint…";
+  $("#todayList").innerHTML=skelHTML(2);
+  $("#eventGrid").innerHTML=skelHTML(3);$("#invGrid").innerHTML=skelHTML(3);
+  const defs=endpointDefs().filter(d=>!d.detail);
+  const settled=await Promise.allSettled(defs.map(d=>apiGet(d.path,d.query).then(r=>({d,r}))));
+  let netFail=0,authFail=0;
+  settled.forEach((s,i)=>{
+    const d=defs[i];
+    if(s.status==="fulfilled"){state.results[d.key]=s.value.r;if(s.value.r.status===401)authFail++}
+    else{netFail++;state.results[d.key]={status:0,ms:null,body:{error:{code:"network",message:String(s.reason&&s.reason.message||s.reason)}}}}
+  });
+  applyResults();
+  const ok=defs.filter(d=>state.results[d.key].status===200).length;
+  $("#loadBtn").disabled=false;$("#loadBtn").textContent="Muat Ulang Semua Data";
+  if(ok===defs.length){setStatus("ok","Terhubung · "+ok+" endpoint");toast("Semua endpoint berhasil dimuat")}
+  else if(authFail){setStatus("err","Kunci ditolak (401)");
+    showAlert("<b>HTTP 401 — kunci API tidak dikenal atau sudah dicabut.</b> Periksa kunci dari tab Master SIJAKA (kunci hanya ditampilkan sekali saat dibuat; bila hilang, buat kunci baru).")}
+  else if(netFail===defs.length){setStatus("err","Tidak terjangkau");
+    showAlert("<b>API tidak terjangkau dari browser ini.</b> Penyebab tersering: alamat server salah, server SIJAKA belum di-hosting dengan alamat publik, atau CORS belum mengizinkan domain GitHub Pages ini. Prototipe SIJAKA di Muse memang belum punya alamat HTTP publik — halaman ini siap dipakai begitu SIJAKA di-hosting di server sendiri. Sementara itu, <b>Mode Demo</b> menampilkan contoh tampilannya.")}
+  else{setStatus("err","Sebagian gagal");showAlert("<b>"+ok+" dari "+defs.length+" endpoint berhasil.</b> Lihat status per endpoint di Penjelajah Endpoint di bawah.","info")}
+  savePrefs();
+}
+function savePrefs(){
+  try{
+    if($("#remember").checked)localStorage.setItem("sijaka-api-dashboard",JSON.stringify({base:$("#baseUrl").value,key:$("#apiKey").value}));
+    else localStorage.removeItem("sijaka-api-dashboard");
+  }catch{}
+}
+
+/* ---------------- mode demo (contoh, diberi label jelas) ---------------- */
+function demoData(){
+  const t=todayJakarta(),d=new Date(t+"T00:00:00+07:00");
+  const plus=n=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+  const ev=[
+    {id:"demo-1",title:"Kick Off Masjid Ramah Musafir",date:t,startTime:"13.00",endTimeUntilDone:true,venue:"Masjid Besar Soreang",pic:"Sekcam Soreang",category:"Keagamaan",status:"Terkonfirmasi"},
+    {id:"demo-2",title:"Bimbingan Teknis Penggunaan Aplikasi Sipandu Bedas",date:plus(1),startTime:"08.00",endTime:"12.00",venue:"Gedung Oryza Sativa",pic:"Operator Sipandu Bedas",category:"Bimtek",status:"Terkonfirmasi"},
+    {id:"demo-3",title:"Rapat Koordinasi Mingguan Kecamatan",date:plus(2),startTime:"09.00",endTime:"11.00",venue:"Aula Kantor Kecamatan Soreang",pic:"Camat Soreang",category:"Rapat",status:"Terjadwal"},
+    {id:"demo-4",title:"Monitoring dan Evaluasi Website Desa",date:plus(4),startTime:"08.30",endTimeUntilDone:true,venue:"10 desa se-Kecamatan Soreang",pic:"Seksi Pemerintahan",category:"Monev",status:"Terjadwal"},
+  ];
+  const inv=[
+    {id:"demo-s1",perihal:"Undangan Bimtek Sipandu Bedas",senderName:"DPMD Kabupaten Bandung",letterNumber:"005/…/DPMD",date:plus(1),startTime:"08.00",venue:"Gedung Oryza Sativa",status:"Terkonfirmasi"},
+    {id:"demo-s2",perihal:"Undangan Rapat Koordinasi Kecamatan",senderName:"Bagian Tata Pemerintahan",letterNumber:"005/…/Tapem",date:plus(2),startTime:"09.00",venue:"Aula Kecamatan",status:"Menunggu koreksi"},
+    {id:"demo-s3",perihal:"Undangan Kick Off Masjid Ramah Musafir",senderName:"KUA Kecamatan Soreang",letterNumber:"005/…/KUA",date:t,startTime:"13.00",venue:"Masjid Besar Soreang",status:"Terkonfirmasi"},
+  ];
+  const wrap=(data,extra)=>({status:200,ms:12,body:{data,meta:{readOnly:true,timezone:"Asia/Jakarta",version:"v1",demo:true,...(extra||{})}}});
+  return{
+    health:wrap({status:"ok",service:"SIJAKA API",version:"v1",readOnly:true}),
+    today:wrap(ev.filter(e=>e.date===t)),
+    events:wrap(ev),invitations:wrap(inv),
+    recap:wrap({totalKegiatan:ev.length,totalSuratMasuk:inv.length,terkonfirmasi:3,menungguKoreksi:1,
+      perKategori:[{label:"Bimtek",total:1},{label:"Rapat",total:1},{label:"Keagamaan",total:1},{label:"Monev",total:1}],
+      perPengirim:[{label:"DPMD",total:1},{label:"Tapem",total:1},{label:"KUA",total:1}]}),
+    dailyText:wrap({text:"Assalamu'alaikum warahmatullahi wabarakatuh.\n\n*"+fmtDate(t)+"*\n\n"+ev.filter(e=>e.date===t).map(e=>"Waktu: "+timeRange(e)+" WIB\nAcara: "+e.title+"\nTempat: "+e.venue+"\nYang Melaksanakan: "+e.pic).join("\n\n")+"\n\nDemikian, terima kasih.\nSekcam Soreang\n\n[CONTOH MODE DEMO]"}),
+    weekly:wrap({text:ev.map(e=>fmtDate(e.date)+"\n  • "+timeRange(e)+" WIB — "+e.title+" @ "+e.venue).join("\n\n")+"\n\n[CONTOH MODE DEMO]"}),
+    master:wrap({organisasi:[{name:"Kecamatan Soreang"}],
+      kategori:[{name:"Rapat",color:"#2470c9"},{name:"Bimtek",color:"#ff6b35"},{name:"Monev",color:"#0e9594"},{name:"Keagamaan",color:"#ffb703"}],
+      pengirim:[{name:"DPMD Kabupaten Bandung"},{name:"Bagian Tata Pemerintahan"},{name:"KUA Kecamatan Soreang"}],
+      tempat:[{name:"Aula Kantor Kecamatan Soreang"},{name:"Gedung Oryza Sativa"},{name:"Masjid Besar Soreang"}],
+      unit:[{name:"Sekretariat"},{name:"Seksi Pemerintahan"},{name:"Seksi Trantibum"}]}),
+    search:wrap([inv[0],ev[1]]),
+  };
+}
+function loadDemo(){
+  state.mode="demo";state.results=demoData();
+  delete state.results.eventOne;delete state.results.invOne;
+  $("#demoBanner").classList.add("show");$("#snapshotBanner").classList.remove("show");showAlert("");
+  setStatus("ok","Mode Demo");
+  applyResults();
+  toast("Mode Demo aktif — ini data contoh");
+  document.querySelector("#hari-ini").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------------- mode snapshot (data.json di samping index.html) ----------------
+   Untuk GitHub Pages tanpa alamat API: letakkan data.json hasil ekspor
+   prototipe SIJAKA di folder yang sama. Halaman memuatnya otomatis —
+   tanpa alamat API dan tanpa kunci. Data bersifat potret waktu ekspor. */
+async function loadSnapshot(){
+  try{
+    const res=await fetch("data.json",{cache:"no-store"});
+    if(!res.ok)return false;
+    const snap=await res.json();
+    const eps=snap.endpoints||snap.results||{};
+    const keys=Object.keys(eps);
+    if(!keys.length)return false;
+    state.mode="snapshot";state.results={};
+    for(const k of keys){
+      const v=eps[k];
+      state.results[k]=v&&typeof v==="object"&&"body"in v
+        ?{status:v.status||200,ms:null,body:v.body}
+        :{status:200,ms:null,body:v};
+    }
+    const when=snap.generatedAt?new Date(snap.generatedAt):null;
+    const whenTxt=when&&!isNaN(when)
+      ?when.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+" WIB"
+      :"waktu ekspor tidak tercatat";
+    const b=$("#snapshotBanner");
+    b.innerHTML="Mode Snapshot — menampilkan data SIJAKA per <b>"+esc(whenTxt)+"</b> dari berkas <b>data.json</b>, tanpa alamat API dan tanpa kunci. Data tidak berubah sampai data.json diganti dengan ekspor yang lebih baru.";
+    b.classList.add("show");
+    setStatus("ok","Snapshot · "+whenTxt);
+    applyResults();
+    return true;
+  }catch{return false}
+}
+
+/* ---------------- inisialisasi ---------------- */
+(function init(){
+  const t=todayJakarta();
+  $("#dateInput").value=t;$("#monthInput").value=t.slice(0,7);
+  $("#todayBadge").textContent=fmtDate(t);
+  try{
+    const saved=JSON.parse(localStorage.getItem("sijaka-api-dashboard")||"null");
+    if(saved){$("#baseUrl").value=saved.base||"";$("#apiKey").value=saved.key||"";$("#remember").checked=true}
+    if(localStorage.getItem("sijaka-theme")==="dark")document.documentElement.dataset.theme="dark";
+  }catch{}
+  /* parameter URL opsional: ?api=https://… (kunci TIDAK pernah lewat URL) */
+  const p=new URLSearchParams(location.search);
+  if(p.get("api"))$("#baseUrl").value=p.get("api");
+  renderEndpoints();
+  $("#todayList").innerHTML=emptyHTML("Belum terhubung","Isi alamat API + kunci API di atas, atau tekan Lihat Mode Demo.");
+  $("#eventGrid").innerHTML=emptyHTML("Belum ada data","Daftar kegiatan akan muncul di sini.");
+  $("#invGrid").innerHTML=emptyHTML("Belum ada data","Daftar surat masuk akan muncul di sini.");
+  renderRecap(null);
+  if(p.get("demo")==="1")loadDemo();
+  else if(typeof fetch==="function")loadSnapshot();
+})();
+$("#connectForm").addEventListener("submit",e=>{e.preventDefault();loadAll()});
+$("#demoBtn").onclick=loadDemo;
+$("#eventFilter").addEventListener("input",()=>renderGrid($("#eventGrid"),state.events,"event",$("#eventFilter").value));
+$("#invFilter").addEventListener("input",()=>renderGrid($("#invGrid"),state.invitations,"inv",$("#invFilter").value));
+$("#searchForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const q=$("#searchQ").value.trim();if(!q){toast("Ketik kata kunci dulu");return}
+  if(state.mode==="demo"){renderSearch(demoData().search.body.data,q);toast("Mode Demo — hasil contoh");return}
+  if(state.mode==="snapshot"){
+    const all=[...state.events,...state.invitations];
+    renderSearch(all.filter(o=>JSON.stringify(o).toLowerCase().includes(q.toLowerCase())),q);
+    toast("Mode Snapshot — pencarian lokal di data.json");return}
+  if(!baseURL()||!$("#apiKey").value.trim()){showAlert("<b>Hubungkan API dulu</b> sebelum mencari, atau aktifkan Mode Demo.");return}
+  $("#searchResults").innerHTML=skelHTML(2);
+  try{
+    const r=await apiGet("/api/v1/search",{q});
+    state.results.search=r;renderEndpoints();
+    if(r.status===200)renderSearch(unwrap(r.body),q);
+    else $("#searchResults").innerHTML=emptyHTML("Pencarian gagal (HTTP "+r.status+")","Lihat respons lengkapnya di Penjelajah Endpoint.");
+  }catch(err){$("#searchResults").innerHTML=emptyHTML("Pencarian gagal",err.message)}
+});
+$$("[data-copy]").forEach(b=>b.onclick=async()=>{
+  await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);toast("Teks disalin")});
+$("#downloadAll").onclick=()=>{
+  const all={};endpointDefs().forEach(d=>{if(state.results[d.key])all[d.path]=state.results[d.key].body});
+  if(!Object.keys(all).length){toast("Belum ada respons untuk diunduh");return}
+  download("sijaka-api-semua-endpoint.json",JSON.stringify(all,null,2));toast("Semua JSON diunduh")};
+$("#themeBtn").onclick=()=>{
+  const el=document.documentElement;
+  el.dataset.theme=el.dataset.theme==="dark"?"light":"dark";
+  try{localStorage.setItem("sijaka-theme",el.dataset.theme)}catch{}};
+</script>
+</body>
+</html>
