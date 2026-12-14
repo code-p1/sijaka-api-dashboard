@@ -317,10 +317,14 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
     <div class="sec-head"><div class="grow">
       <div class="eyebrow" style="color:var(--orange)">Snapshot · surat masuk</div>
       <h2>Surat <span class="hl">Masuk</span></h2>
-      <p>Undangan yang masuk ke SIJAKA. Klik kartu untuk melihat detail suratnya.</p>
+      <p>Ditampilkan dari surat yang <b>terbaru diterima</b>, 10 surat pertama. Klik kartu untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
     </div>
     <div class="toolbar"><input type="search" id="invFilter" placeholder="Saring surat / pengirim…" aria-label="Saring surat masuk"></div></div>
     <div class="grid" id="invGrid"></div>
+    <div class="see-more" id="invMore" style="display:none">
+      <span class="count" id="invCount"></span>
+      <button class="btn btn-ghost btn-sm" id="invMoreBtn" type="button">Lihat lebih banyak</button>
+    </div>
   </section>
 
   <!-- REKAP -->
@@ -522,7 +526,7 @@ function endpointDefs(){
     {key:"search",   path:"search",      desc:"Hasil pencarian awal di snapshot"},
   ];
 }
-const state={mode:"idle",results:{},events:[],invitations:[],today:[],eventVisible:10};
+const state={mode:"idle",results:{},events:[],invitations:[],today:[],eventVisible:10,invVisible:10};
 
 /* ---------------- render per bagian ---------------- */
 function setStatus(kind,text){
@@ -536,9 +540,9 @@ function renderToday(list){
   $("#todayList").innerHTML=list.length?list.map((o,i)=>
     '<div class="tl-item"><div class="tl-time">'+esc(F.start(o)||"—")+"<small>"+esc(F.end(o)?(/^s\.d\./i.test(F.end(o))?F.end(o):"s.d. "+F.end(o)):"")+' WIB</small></div>'
     +'<div class="tl-rail"><span class="tl-dot'+(isLive(o)?" live":"")+'"></span></div>'
-    +cardHTML(o,"event",state.events.indexOf(o)>=0?state.events.indexOf(o):i)+"</div>"
+    +cardHTML(o,"event",i)+"</div>"
   ).join(""):emptyHTML("Tidak ada kegiatan","Tidak ada kegiatan tercatat pada tanggal acuan ini.");
-  bindCards($("#todayList"));
+  bindCards($("#todayList"),list);
 }
 function sortedEvents(list){
   return [...list].sort((a,b)=>{
@@ -565,12 +569,31 @@ function renderEvents(){
       :"Tampilkan lebih sedikit";
   }else more.style.display="none";
 }
-function renderGrid(el,list,kind,filterText){
-  const q=(filterText||"").toLowerCase();
-  const shown=list.map((o,i)=>({o,i})).filter(({o})=>!q||JSON.stringify(o).toLowerCase().includes(q));
-  el.innerHTML=shown.length?shown.map(({o,i})=>cardHTML(o,kind,i)).join("")
+function sortedInvitations(list){
+  return [...list].sort((a,b)=>{
+    const da=String(a.receivedAt||a.letterDate||F.date(a)).slice(0,10);
+    const db=String(b.receivedAt||b.letterDate||F.date(b)).slice(0,10);
+    if(da!==db)return db.localeCompare(da);
+    return (Number(F.id(b))||0)-(Number(F.id(a))||0);
+  });
+}
+function renderInvitations(){
+  const q=($("#invFilter").value||"").toLowerCase();
+  const all=sortedInvitations(state.invitations)
+    .filter(o=>!q||JSON.stringify(o).toLowerCase().includes(q));
+  const shown=all.slice(0,state.invVisible);
+  const el=$("#invGrid");
+  el.innerHTML=shown.length?shown.map((o,i)=>cardHTML(o,"inv",i)).join("")
     :emptyHTML(q?"Tidak ada yang cocok":"Belum ada data",q?"Coba kata saring lain.":"Snapshot belum termuat.");
-  bindCards(el);
+  bindCards(el,shown);
+  const more=$("#invMore");
+  if(all.length>10){
+    more.style.display="flex";
+    $("#invCount").textContent="Menampilkan "+shown.length+" dari "+all.length+" surat masuk · terbaru dulu";
+    $("#invMoreBtn").textContent=shown.length<all.length
+      ?"Lihat lebih banyak ("+Math.min(10,all.length-shown.length)+" lagi)"
+      :"Tampilkan lebih sedikit";
+  }else more.style.display="none";
 }
 function textFrom(data,keys){
   if(typeof data==="string")return data;
@@ -702,7 +725,7 @@ function applyResults(){
   state.invitations=asArray(dataOf("invitations"));
   renderToday(asArray(dataOf("today")));
   state.eventVisible=10;renderEvents();
-  renderGrid($("#invGrid"),state.invitations,"inv",$("#invFilter").value);
+  state.invVisible=10;renderInvitations();
   $("#stEvents").textContent=state.events.length;
   $("#stInv").textContent=state.invitations.length;
   $("#weeklyOut").textContent=textFrom(dataOf("weekly"))||"Agenda mingguan kosong / belum termuat.";
@@ -817,7 +840,14 @@ $("#eventMoreBtn").onclick=()=>{
   if(state.eventVisible===10)document.querySelector("#kegiatan").scrollIntoView({behavior:"smooth"});
 };
 $("#dailyDate").addEventListener("change",renderDaily);
-$("#invFilter").addEventListener("input",()=>renderGrid($("#invGrid"),state.invitations,"inv",$("#invFilter").value));
+$("#invFilter").addEventListener("input",()=>{state.invVisible=10;renderInvitations()});
+$("#invMoreBtn").onclick=()=>{
+  const total=sortedInvitations(state.invitations)
+    .filter(o=>!$("#invFilter").value||JSON.stringify(o).toLowerCase().includes($("#invFilter").value.toLowerCase())).length;
+  state.invVisible=state.invVisible>=total?10:state.invVisible+10;
+  renderInvitations();
+  if(state.invVisible===10)document.querySelector("#surat").scrollIntoView({behavior:"smooth"});
+};
 $("#searchForm").addEventListener("submit",e=>{
   e.preventDefault();
   const q=$("#searchQ").value.trim();if(!q){toast("Ketik kata kunci dulu");return}
