@@ -312,7 +312,7 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
     <div class="sec-head"><div class="grow">
       <div class="eyebrow" style="color:var(--orange)">Snapshot · semua kegiatan</div>
       <h2>Semua <span class="hl">Kegiatan</span></h2>
-      <p>Ditampilkan dari yang <b>terbaru</b>, 10 kegiatan pertama. Klik kartu untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
+      <p>Ditampilkan dari yang <b>terbaru</b>, 5 kegiatan pertama. Klik kartu untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
     </div>
     <div class="toolbar"><input type="search" id="eventFilter" placeholder="Saring kegiatan…" aria-label="Saring kegiatan"></div></div>
     <div class="grid" id="eventGrid"></div>
@@ -327,7 +327,7 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
     <div class="sec-head"><div class="grow">
       <div class="eyebrow" style="color:var(--orange)">Snapshot · surat masuk</div>
       <h2>Surat <span class="hl">Masuk</span></h2>
-      <p>Ditampilkan dari surat yang <b>terbaru diterima</b>, 10 surat pertama. Klik kartu untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
+      <p>Ditampilkan dari surat yang <b>terbaru diterima</b>, 5 surat pertama. Klik kartu untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
     </div>
     <div class="toolbar"><input type="search" id="invFilter" placeholder="Saring surat / pengirim…" aria-label="Saring surat masuk"></div></div>
     <div class="grid" id="invGrid"></div>
@@ -341,26 +341,18 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
   <section class="blk" id="rekap">
     <div class="sec-head"><div class="grow">
       <div class="eyebrow" style="color:var(--orange)">Snapshot · rekap</div>
-      <h2>Rekap <span class="hl">Bulanan</span></h2>
-      <p>Ringkasan bulan snapshot beserta teks rekap harian siap dibagikan.</p>
+      <h2>Teks Rekap <span class="hl">Harian</span></h2>
+      <p>Teks rekap kegiatan per tanggal, siap disalin dan dibagikan.</p>
     </div>
     </div>
-    <div class="two-col">
-      <div class="panel">
-        <div class="kpis" id="recapKpis"></div>
-        <div class="bars" id="recapBars"></div>
-        <div id="recapEmpty"></div>
-      </div>
-      <div class="panel">
-        <h3 style="font-weight:900;margin-bottom:12px">Teks Rekap Harian</h3>
+    <div class="panel">
         <div class="toolbar" style="margin-bottom:12px">
           <label for="dailyDate" style="font-size:.8rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Filter tanggal</label>
           <input type="date" id="dailyDate" aria-label="Filter tanggal teks rekap harian">
           <span id="dailyCount" style="font-size:.86rem;color:var(--muted);font-weight:700"></span>
           <button class="btn btn-ghost btn-sm" data-copy="dailyOut" style="margin-left:auto">Salin teks</button>
         </div>
-        <pre class="textout" id="dailyOut">Belum ada data.</pre>
-      </div>
+      <pre class="textout" id="dailyOut">Belum ada data.</pre>
     </div>
   </section>
 
@@ -405,7 +397,7 @@ footer code{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:7px;f
       <div class="foot-links">
         <a href="#hari-ini">Kegiatan Hari Ini</a><a href="#mingguan">Agenda Mingguan</a>
         <a href="#kegiatan">Semua Kegiatan</a><a href="#surat">Surat Masuk</a>
-        <a href="#rekap">Rekap Bulanan</a><a href="#endpoint">Penjelajah Data JSON</a>
+        <a href="#rekap">Teks Rekap Harian</a><a href="#endpoint">Penjelajah Data JSON</a>
       </div>
     </div>
     <div class="copyright"><span>Kecamatan Soreang · Kabupaten Bandung</span><span>Snapshot data.json · Asia/Jakarta · baca-saja</span></div>
@@ -537,7 +529,7 @@ function endpointDefs(){
     {key:"search",   path:"search",      desc:"Hasil pencarian awal di snapshot"},
   ];
 }
-const state={mode:"idle",results:{},events:[],invitations:[],today:[],eventVisible:10,invVisible:10};
+const state={mode:"idle",results:{},events:[],invitations:[],today:[],eventVisible:5,invVisible:5};
 
 /* ---------------- render per bagian ---------------- */
 function setStatus(kind,text){
@@ -572,11 +564,11 @@ function renderEvents(){
     :emptyHTML(q?"Tidak ada yang cocok":"Belum ada data",q?"Coba kata saring lain.":"Snapshot belum termuat.");
   bindCards(el,shown);
   const more=$("#eventMore");
-  if(all.length>10){
+  if(all.length>5){
     more.style.display="flex";
     $("#eventCount").textContent="Menampilkan "+shown.length+" dari "+all.length+" kegiatan · terbaru dulu";
     $("#eventMoreBtn").textContent=shown.length<all.length
-      ?"Lihat lebih banyak ("+Math.min(10,all.length-shown.length)+" lagi)"
+      ?"Lihat lebih banyak ("+Math.min(5,all.length-shown.length)+" lagi)"
       :"Tampilkan lebih sedikit";
   }else more.style.display="none";
 }
@@ -598,11 +590,11 @@ function renderInvitations(){
     :emptyHTML(q?"Tidak ada yang cocok":"Belum ada data",q?"Coba kata saring lain.":"Snapshot belum termuat.");
   bindCards(el,shown);
   const more=$("#invMore");
-  if(all.length>10){
+  if(all.length>5){
     more.style.display="flex";
     $("#invCount").textContent="Menampilkan "+shown.length+" dari "+all.length+" surat masuk · terbaru dulu";
     $("#invMoreBtn").textContent=shown.length<all.length
-      ?"Lihat lebih banyak ("+Math.min(10,all.length-shown.length)+" lagi)"
+      ?"Lihat lebih banyak ("+Math.min(5,all.length-shown.length)+" lagi)"
       :"Tampilkan lebih sedikit";
   }else more.style.display="none";
 }
@@ -620,29 +612,6 @@ function textFrom(data,keys){
     }).filter(Boolean).join("\n\n");
   }
   return"";
-}
-function renderRecap(data){
-  const kpis=[],bars=[];
-  const walk=(obj,prefix,depth)=>{
-    if(!obj||typeof obj!=="object"||depth>2)return;
-    for(const[k,v]of Object.entries(obj)){
-      if(typeof v==="number"&&kpis.length<8&&!/id|year|tahun|month|bulan/i.test(k))
-        kpis.push({n:v,l:(prefix?prefix+" · ":"")+k.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/[_-]/g," ")});
-      else if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){
-        const rows=v.map(r=>({label:pick(r,["label","name","nama","category","kategori","sender","pengirim","pic","status"])||"—",
-                               val:Number(pick(r,["total","count","jumlah","value","n"]))||0})).filter(r=>r.val>0);
-        if(rows.length&&bars.length<14)bars.push(...rows.slice(0,10));
-      }
-      else if(v&&typeof v==="object"&&!Array.isArray(v))walk(v,k,depth+1);
-    }
-  };
-  walk(data,"",0);
-  $("#recapKpis").innerHTML=kpis.map(k=>'<div class="kpi"><div class="n">'+k.n.toLocaleString("id-ID")+'</div><div class="l">'+esc(k.l)+"</div></div>").join("");
-  const max=Math.max(1,...bars.map(b=>b.val));
-  $("#recapBars").innerHTML=bars.map(b=>
-    '<div class="bar-row"><span>'+esc(b.label)+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(b.val/max*100)+'%"></span></span><span class="bar-val">'+b.val+"</span></div>"
-  ).join("");
-  $("#recapEmpty").innerHTML=(kpis.length||bars.length)?"":emptyHTML("Rekap belum terisi","Angka rekap akan muncul di sini setelah snapshot termuat.");
 }
 function renderMaster(data){
   const groups=[];
@@ -735,13 +704,12 @@ function applyResults(){
   state.events=asArray(dataOf("events"));
   state.invitations=asArray(dataOf("invitations"));
   renderToday(asArray(dataOf("today")));
-  state.eventVisible=10;renderEvents();
-  state.invVisible=10;renderInvitations();
+  state.eventVisible=5;renderEvents();
+  state.invVisible=5;renderInvitations();
   $("#stEvents").textContent=state.events.length;
   $("#stInv").textContent=state.invitations.length;
   $("#weeklyOut").textContent=textFrom(dataOf("weekly"))||"Agenda mingguan kosong / belum termuat.";
   $("#dailyDate").value=state.snapshotDate||todayJakarta();renderDaily();
-  renderRecap(dataOf("recap"));
   renderMaster(dataOf("master"));
   if(dataOf("search")!==null&&!$("#searchQ").value.trim())renderSearch(dataOf("search"),"Sipandu");
   renderEndpoints();
@@ -840,25 +808,24 @@ function snapshotMissing(){
   $("#todayList").innerHTML=skelHTML(1);
   $("#eventGrid").innerHTML=skelHTML(3);
   $("#invGrid").innerHTML=skelHTML(3);
-  renderRecap(null);
   loadSnapshot().then(ok=>{if(!ok)snapshotMissing()});
 })();
-$("#eventFilter").addEventListener("input",()=>{state.eventVisible=10;renderEvents()});
+$("#eventFilter").addEventListener("input",()=>{state.eventVisible=5;renderEvents()});
 $("#eventMoreBtn").onclick=()=>{
   const total=sortedEvents(state.events)
     .filter(o=>!$("#eventFilter").value||JSON.stringify(o).toLowerCase().includes($("#eventFilter").value.toLowerCase())).length;
-  state.eventVisible=state.eventVisible>=total?10:state.eventVisible+10;
+  state.eventVisible=state.eventVisible>=total?5:state.eventVisible+5;
   renderEvents();
-  if(state.eventVisible===10)document.querySelector("#kegiatan").scrollIntoView({behavior:"smooth"});
+  if(state.eventVisible===5)document.querySelector("#kegiatan").scrollIntoView({behavior:"smooth"});
 };
 $("#dailyDate").addEventListener("change",renderDaily);
-$("#invFilter").addEventListener("input",()=>{state.invVisible=10;renderInvitations()});
+$("#invFilter").addEventListener("input",()=>{state.invVisible=5;renderInvitations()});
 $("#invMoreBtn").onclick=()=>{
   const total=sortedInvitations(state.invitations)
     .filter(o=>!$("#invFilter").value||JSON.stringify(o).toLowerCase().includes($("#invFilter").value.toLowerCase())).length;
-  state.invVisible=state.invVisible>=total?10:state.invVisible+10;
+  state.invVisible=state.invVisible>=total?5:state.invVisible+5;
   renderInvitations();
-  if(state.invVisible===10)document.querySelector("#surat").scrollIntoView({behavior:"smooth"});
+  if(state.invVisible===5)document.querySelector("#surat").scrollIntoView({behavior:"smooth"});
 };
 $("#searchForm").addEventListener("submit",e=>{
   e.preventDefault();
