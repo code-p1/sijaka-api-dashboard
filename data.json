@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T18:16:00+07:00",
+  "generatedAt": "2026-12-16T18:38:00+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 30,
-        "invitations": 30,
+        "events": 31,
+        "invitations": 31,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -471,6 +471,20 @@
           "senderName": "Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah"
         },
         {
+          "id": 31,
+          "title": "Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat",
+          "eventDate": "2026-12-17",
+          "date": "2026-12-17",
+          "startTime": "08.30",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "GUBERNUR JAWA BARAT"
+        },
+        {
           "id": 30,
           "title": "Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung",
           "eventDate": "2026-12-17",
@@ -536,6 +550,19 @@
     },
     "invitations": {
       "data": [
+        {
+          "id": 38,
+          "subject": "Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat",
+          "eventDate": "2026-12-17",
+          "date": "2026-12-17",
+          "startTime": "08.30",
+          "venueName": "Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-16",
+          "receivedAt": "2026-12-16",
+          "senderName": "GUBERNUR JAWA BARAT",
+          "letterNumber": "989/TU.04/DKP"
+        },
         {
           "id": 35,
           "subject": "Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM)",
@@ -936,13 +963,13 @@
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 30,
-        "totalSuratTerkonfirmasi": 30,
+        "totalKegiatan": 31,
+        "totalSuratTerkonfirmasi": 31,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 19
+            "total": 20
           },
           {
             "label": "Kunjungan",
@@ -1036,7 +1063,7 @@
     "weekly": {
       "data": {
         "weekStart": "2026-12-14",
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-14 s.d. 2026-12-20\n\nSenin, 2026-12-14\n  13:00 s.d. Selesai  Undangan Kick Off Masjid Ramah Musafir — Masjid Besar Kecamatan Soreang (PIC: -)\n\nSelasa, 2026-12-15\n  07:30 s.d. Selesai  Undangan Sosialisasi Peraturan Daerah Kabupaten Bandung Nomor 2 Tahun 2026 tentang Pengelolaan Barang Milik Daerah, dan Go Live Digitalisasi Sistem Manajemen Tata Kelola Aset Terintegrasi (SIMASKET) — Grand Pasundan Covention Hotel, Jl. Peta No.147 - 149, Suka Asih, Kec. Bojongloa Kaler, Kota Bandung, Jawa Barat (PIC: -)\n  08:00 s.d. Selesai  Bimbingan Teknis Penggunaan Aplikasi Sipandu Bedas — Gedung Oryza Sativa Dinas Pertanian Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Penyerahan Sarpras GBK Bedas Digital — Ruang Rapat Lantai 2 Disnaker Kabupaten Bandung (PIC: -)\n  09:00 s.d. Selesai  undangan rakor lintas sektoral Ops Lilin 2026 — Ruangan Sabilulungan Polresta Bandung (PIC: -)\n  09:00 s.d. Selesai  Rapat Persiapan Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026 — Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n  09:00 s.d. Selesai  Kelas Edukasi Perpajakan Instansi Pemerintah — Bale Riung KPP Pratama Soreang (PIC: -)\n\nRabu, 2026-12-16\n  07:30 s.d. Selesai  Undangan Puncak Anugerah Pendidikan Sawala Cendekia — Gedung Moch. Toha Komplek Pemda Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Sosialisasi Program GEMPAR yang akan diselaraskan dengan Program Sejahterakan Pekerja Sekitar Anda (SERTAKAN ASN) — Gedung Karawitan, Lt. 9 Grand Sunshine Resort & Convention (PIC: -)\n  08:00 s.d. Selesai  Rapat Evaluasi dan Rencana Tindak Lanjut Hasil Inspeksi Kelayakan SPPG melalui Aplikasi BGN — Hotel Sutan Raja, Jl Raya Soreang No. 10, Kabupaten Bandung (PIC: -)\n  09:00–15:00  Undangan Rekonsiliasi Pajak Restoran (Bidang Pajak I) — Ruang Rapat Bapenda Lt.2 (PIC: -)\n  13:00 s.d. Selesai  Undangan Bimbingan Teknis Penginputan Usulan Aspirasi Desa/Kelurahan pada SIPD-RI dalam rangka Penyusunan RKPD Kabupaten Bandung Tahun 2028 — Perangkat Daerah dan Kecamatan: Ruang Rapat Manglayang Lt.2; Desa dan Kelurahan: Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n\nKamis, 2026-12-17\n  10:00 s.d. Selesai  Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung — Masjid Agung AI-Fathu Komplek Pemkab Bandung (PIC: -)\n  13:00 s.d. Selesai  Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027 — Aula Desa Soreang (PIC: -)\n\nJumat, 2026-12-18\n  08:00 s.d. Selesai  Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM) — Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung (PIC: -)\n"
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-14 s.d. 2026-12-20\n\nSenin, 2026-12-14\n  13:00 s.d. Selesai  Undangan Kick Off Masjid Ramah Musafir — Masjid Besar Kecamatan Soreang (PIC: -)\n\nSelasa, 2026-12-15\n  07:30 s.d. Selesai  Undangan Sosialisasi Peraturan Daerah Kabupaten Bandung Nomor 2 Tahun 2026 tentang Pengelolaan Barang Milik Daerah, dan Go Live Digitalisasi Sistem Manajemen Tata Kelola Aset Terintegrasi (SIMASKET) — Grand Pasundan Covention Hotel, Jl. Peta No.147 - 149, Suka Asih, Kec. Bojongloa Kaler, Kota Bandung, Jawa Barat (PIC: -)\n  08:00 s.d. Selesai  Bimbingan Teknis Penggunaan Aplikasi Sipandu Bedas — Gedung Oryza Sativa Dinas Pertanian Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Penyerahan Sarpras GBK Bedas Digital — Ruang Rapat Lantai 2 Disnaker Kabupaten Bandung (PIC: -)\n  09:00 s.d. Selesai  undangan rakor lintas sektoral Ops Lilin 2026 — Ruangan Sabilulungan Polresta Bandung (PIC: -)\n  09:00 s.d. Selesai  Rapat Persiapan Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026 — Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n  09:00 s.d. Selesai  Kelas Edukasi Perpajakan Instansi Pemerintah — Bale Riung KPP Pratama Soreang (PIC: -)\n\nRabu, 2026-12-16\n  07:30 s.d. Selesai  Undangan Puncak Anugerah Pendidikan Sawala Cendekia — Gedung Moch. Toha Komplek Pemda Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Sosialisasi Program GEMPAR yang akan diselaraskan dengan Program Sejahterakan Pekerja Sekitar Anda (SERTAKAN ASN) — Gedung Karawitan, Lt. 9 Grand Sunshine Resort & Convention (PIC: -)\n  08:00 s.d. Selesai  Rapat Evaluasi dan Rencana Tindak Lanjut Hasil Inspeksi Kelayakan SPPG melalui Aplikasi BGN — Hotel Sutan Raja, Jl Raya Soreang No. 10, Kabupaten Bandung (PIC: -)\n  09:00–15:00  Undangan Rekonsiliasi Pajak Restoran (Bidang Pajak I) — Ruang Rapat Bapenda Lt.2 (PIC: -)\n  13:00 s.d. Selesai  Undangan Bimbingan Teknis Penginputan Usulan Aspirasi Desa/Kelurahan pada SIPD-RI dalam rangka Penyusunan RKPD Kabupaten Bandung Tahun 2028 — Perangkat Daerah dan Kecamatan: Ruang Rapat Manglayang Lt.2; Desa dan Kelurahan: Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n\nKamis, 2026-12-17\n  08:30 s.d. Selesai  Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat — Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912 (PIC: -)\n  10:00 s.d. Selesai  Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung — Masjid Agung AI-Fathu Komplek Pemkab Bandung (PIC: -)\n  13:00 s.d. Selesai  Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027 — Aula Desa Soreang (PIC: -)\n\nJumat, 2026-12-18\n  08:00 s.d. Selesai  Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM) — Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung (PIC: -)\n"
       },
       "meta": {
         "readOnly": true,
@@ -1107,6 +1134,9 @@
             "name": "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Bandung"
           },
           {
+            "name": "GUBERNUR JAWA BARAT"
+          },
+          {
             "name": "Kantor Pelayanan Pajak Pratama Soreang"
           },
           {
@@ -1173,6 +1203,9 @@
           },
           {
             "name": "Gedung Oryza Sativa Dinas Pertanian Kabupaten Bandung"
+          },
+          {
+            "name": "Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912"
           },
           {
             "name": "Grand Pasundan Covention Hotel, Jl. Peta No.147 - 149, Suka Asih, Kec. Bojongloa Kaler, Kota Bandung, Jawa Barat"
