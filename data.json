@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T18:38:00+07:00",
+  "generatedAt": "2026-12-17T06:31:02+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -24,79 +24,53 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "today": {
       "data": [
         {
-          "id": 27,
-          "title": "Undangan Puncak Anugerah Pendidikan Sawala Cendekia",
-          "eventDate": "2026-12-16",
-          "date": "2026-12-16",
-          "startTime": "07.30",
+          "id": 31,
+          "title": "Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat",
+          "eventDate": "2026-12-17",
+          "date": "2026-12-17",
+          "startTime": "08.30",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Gedung Moch. Toha Komplek Pemda Kabupaten Bandung",
+          "venueName": "Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912",
           "status": "Terjadwal",
           "categoryName": "Rapat",
           "categoryColor": "#2563EB",
-          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
+          "senderName": "GUBERNUR JAWA BARAT"
         },
         {
-          "id": 21,
-          "title": "Sosialisasi Program GEMPAR yang akan diselaraskan dengan Program Sejahterakan Pekerja Sekitar Anda (SERTAKAN ASN)",
-          "eventDate": "2026-12-16",
-          "date": "2026-12-16",
-          "startTime": "08.00",
+          "id": 30,
+          "title": "Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung",
+          "eventDate": "2026-12-17",
+          "date": "2026-12-17",
+          "startTime": "10.00",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Gedung Karawitan, Lt. 9 Grand Sunshine Resort & Convention",
+          "venueName": "Masjid Agung AI-Fathu Komplek Pemkab Bandung",
           "status": "Terjadwal",
-          "categoryName": "Sosialisasi",
-          "categoryColor": "#1E7A5A",
+          "categoryName": "Upacara",
+          "categoryColor": "#B3372A",
           "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
         },
         {
-          "id": 22,
-          "title": "Rapat Evaluasi dan Rencana Tindak Lanjut Hasil Inspeksi Kelayakan SPPG melalui Aplikasi BGN",
-          "eventDate": "2026-12-16",
-          "date": "2026-12-16",
-          "startTime": "08.00",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "Hotel Sutan Raja, Jl Raya Soreang No. 10, Kabupaten Bandung",
-          "status": "Terjadwal",
-          "categoryName": "Rapat",
-          "categoryColor": "#2563EB",
-          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
-        },
-        {
-          "id": 11,
-          "title": "Undangan Rekonsiliasi Pajak Restoran (Bidang Pajak I)",
-          "eventDate": "2026-12-16",
-          "date": "2026-12-16",
-          "startTime": "09.00",
-          "endTime": "15.00",
-          "endTimeUntilDone": false,
-          "venueName": "Ruang Rapat Bapenda Lt.2",
-          "status": "Dijadwal ulang",
-          "categoryName": "Rapat",
-          "categoryColor": "#2563EB",
-          "senderName": "Badan Pendapatan Daerah Kabupaten Bandung"
-        },
-        {
-          "id": 26,
-          "title": "Undangan Bimbingan Teknis Penginputan Usulan Aspirasi Desa/Kelurahan pada SIPD-RI dalam rangka Penyusunan RKPD Kabupaten Bandung Tahun 2028",
-          "eventDate": "2026-12-16",
-          "date": "2026-12-16",
+          "id": 29,
+          "title": "Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027",
+          "eventDate": "2026-12-17",
+          "date": "2026-12-17",
           "startTime": "13.00",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Perangkat Daerah dan Kecamatan: Ruang Rapat Manglayang Lt.2; Desa dan Kelurahan: Zoom Meeting (tautan rapat disembunyikan)",
+          "venueName": "Aula Desa Soreang",
           "status": "Terjadwal",
-          "senderName": "Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah"
+          "categoryName": "Musrenbang",
+          "categoryColor": "#6D4FA1",
+          "senderName": "Pemerintah Desa Soreang"
         }
       ],
       "meta": {
@@ -104,7 +78,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -544,7 +518,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -956,7 +930,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1042,21 +1016,21 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "dailyText": {
       "data": {
-        "date": "2026-12-16",
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Rabu, 16 Desember 2026*\n\nWaktu : 07.30 s.d Selesai\nAcara : Undangan Puncak Anugerah Pendidikan Sawala Cendekia\nTempat : Gedung Moch. Toha Komplek Pemda Kabupaten Bandung\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Sosialisasi Program GEMPAR yang akan diselaraskan dengan Program Sejahterakan Pekerja Sekitar Anda (SERTAKAN ASN)\nTempat : Gedung Karawitan, Lt. 9 Grand Sunshine Resort & Convention\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Rapat Evaluasi dan Rencana Tindak Lanjut Hasil Inspeksi Kelayakan SPPG melalui Aplikasi BGN\nTempat : Hotel Sutan Raja, Jl Raya Soreang No. 10, Kabupaten Bandung\nYang Melaksanakan : -\n\nWaktu : 09.00 s.d 15.00\nAcara : Undangan Rekonsiliasi Pajak Restoran (Bidang Pajak I)\nTempat : Ruang Rapat Bapenda Lt.2\nYang Melaksanakan : -\n\nWaktu : 13.00 s.d Selesai\nAcara : Undangan Bimbingan Teknis Penginputan Usulan Aspirasi Desa/Kelurahan pada SIPD-RI dalam rangka Penyusunan RKPD Kabupaten Bandung Tahun 2028\nTempat : Perangkat Daerah dan Kecamatan: Ruang Rapat Manglayang Lt.2; Desa dan Kelurahan: Zoom Meeting (tautan rapat disembunyikan)\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "date": "2026-12-17",
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Kamis, 17 Desember 2026*\n\nWaktu : 08.30 s.d Selesai\nAcara : Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat\nTempat : Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912\nYang Melaksanakan : -\n\nWaktu : 10.00 s.d Selesai\nAcara : Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung\nTempat : Masjid Agung AI-Fathu Komplek Pemkab Bandung\nYang Melaksanakan : -\n\nWaktu : 13.00 s.d Selesai\nAcara : Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027\nTempat : Aula Desa Soreang\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1070,7 +1044,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1265,7 +1239,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1304,7 +1278,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 16 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     }
