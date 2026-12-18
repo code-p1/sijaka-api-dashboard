@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:01:57+07:00",
+  "generatedAt": "2026-12-18T06:32:42+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 33,
-        "invitations": 33,
+        "events": 34,
+        "invitations": 34,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -24,53 +24,53 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "today": {
       "data": [
         {
-          "id": 31,
-          "title": "Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat",
-          "eventDate": "2026-12-17",
-          "date": "2026-12-17",
-          "startTime": "08.30",
+          "id": 28,
+          "title": "Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM)",
+          "eventDate": "2026-12-18",
+          "date": "2026-12-18",
+          "startTime": "08.00",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912",
+          "venueName": "Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung",
+          "status": "Terjadwal",
+          "categoryName": "Kunjungan",
+          "categoryColor": "#0E7490",
+          "senderName": "Dinas Ketahanan Pangan dan Perikanan Kabupaten Bandung"
+        },
+        {
+          "id": 34,
+          "title": "Rapat Teknis Peserta Fashion Show pada Rangkaian Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026",
+          "eventDate": "2026-12-18",
+          "date": "2026-12-18",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Zoom Meeting (tautan rapat disembunyikan)",
           "status": "Terjadwal",
           "categoryName": "Rapat",
           "categoryColor": "#2563EB",
-          "senderName": "GUBERNUR JAWA BARAT"
+          "senderName": "Dinas Pariwisata dan Ekonomi Kreatif Kabupaten Bandung"
         },
         {
-          "id": 30,
-          "title": "Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung",
-          "eventDate": "2026-12-17",
-          "date": "2026-12-17",
-          "startTime": "10.00",
+          "id": 32,
+          "title": "Undangan Isra Mi'raj",
+          "eventDate": "2026-12-18",
+          "date": "2026-12-18",
+          "startTime": "15.00",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Masjid Agung AI-Fathu Komplek Pemkab Bandung",
+          "venueName": "Masjid Agung Al-Fathu Komplek Pemkab Bandung",
           "status": "Terjadwal",
-          "categoryName": "Siroh",
-          "categoryColor": "#50ff00",
+          "categoryName": "Upacara",
+          "categoryColor": "#B3372A",
           "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
-        },
-        {
-          "id": 29,
-          "title": "Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027",
-          "eventDate": "2026-12-17",
-          "date": "2026-12-17",
-          "startTime": "13.00",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "Aula Desa Soreang",
-          "status": "Terjadwal",
-          "categoryName": "Musrenbang",
-          "categoryColor": "#6D4FA1",
-          "senderName": "Pemerintah Desa Soreang"
         }
       ],
       "meta": {
@@ -78,7 +78,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -501,6 +501,20 @@
           "senderName": "Dinas Ketahanan Pangan dan Perikanan Kabupaten Bandung"
         },
         {
+          "id": 34,
+          "title": "Rapat Teknis Peserta Fashion Show pada Rangkaian Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026",
+          "eventDate": "2026-12-18",
+          "date": "2026-12-18",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Zoom Meeting (tautan rapat disembunyikan)",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Dinas Pariwisata dan Ekonomi Kreatif Kabupaten Bandung"
+        },
+        {
           "id": 32,
           "title": "Undangan Isra Mi'raj",
           "eventDate": "2026-12-18",
@@ -546,12 +560,25 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "invitations": {
       "data": [
+        {
+          "id": 41,
+          "subject": "Rapat Teknis Peserta Fashion Show pada Rangkaian Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026",
+          "eventDate": "2026-12-18",
+          "date": "2026-12-18",
+          "startTime": "09.00",
+          "venueName": "Zoom Meeting (tautan rapat disembunyikan)",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-17",
+          "receivedAt": "2026-12-17",
+          "senderName": "Dinas Pariwisata dan Ekonomi Kreatif Kabupaten Bandung",
+          "letterNumber": "400.14.3./1708/Bid.Ekraf/2026"
+        },
         {
           "id": 40,
           "subject": "Permohonan NaraSumber (2 Orang)",
@@ -984,39 +1011,39 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 33,
-        "totalSuratTerkonfirmasi": 33,
+        "totalKegiatan": 34,
+        "totalSuratTerkonfirmasi": 34,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 20
+            "total": 21
           },
           {
             "label": "Kunjungan",
             "total": 4
           },
           {
-            "label": "Sosialisasi",
-            "total": 2
-          },
-          {
             "label": "Tanpa kategori",
             "total": 3
+          },
+          {
+            "label": "Sosialisasi",
+            "total": 2
           },
           {
             "label": "Bimbingan Teknis",
             "total": 1
           },
           {
-            "label": "Upacara",
+            "label": "Siroh",
             "total": 1
           },
           {
@@ -1024,38 +1051,102 @@
             "total": 1
           },
           {
-            "label": "Siroh",
+            "label": "Upacara",
             "total": 1
           }
         ],
         "perPengirim": [
           {
+            "label": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH",
+            "total": 5
+          },
+          {
             "label": "Tanpa surat / internal",
             "total": 2
           },
           {
-            "label": "Desa Cingcin",
+            "label": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Cingcin",
             "total": 2
           },
           {
-            "label": "Sekretariat Daerah",
+            "label": "Sekretariat Daerah Kabupaten Bandung",
             "total": 2
           },
           {
-            "label": "BKAD",
+            "label": "Badan Keuangan dan Aset Daerah Kabupaten Bandung",
             "total": 2
           },
           {
-            "label": "BKPSDM",
+            "label": "Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah",
             "total": 2
           },
           {
-            "label": "DPMD",
+            "label": "Badan Kepegawaian dan Pengembangan Sumber Daya Manusia Kabupaten Bandung",
             "total": 2
           },
           {
-            "label": "Sekretariat Daerah (PEMERINTAH KABUPATEN BANDUNG)",
-            "total": 5
+            "label": "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Bandung",
+            "total": 2
+          },
+          {
+            "label": "BUPATI BANDUNG",
+            "total": 1
+          },
+          {
+            "label": "Pemerintah Desa Pamekaran",
+            "total": 1
+          },
+          {
+            "label": "Lembaga Konsultasi dan Bantuan Hukum Korps Pegawai Republik Indonesia (LKBH KORPRI) Kabupaten Bandung",
+            "total": 1
+          },
+          {
+            "label": "Dewan Pimpinan Daerah PPSI Kab. Bandung",
+            "total": 1
+          },
+          {
+            "label": "KEMENTERIAN AGAMA REPUBLIK INDONESIA KANTOR KEMENTERIAN AGAMA KABUPATEN BANDUNG KANTOR URUSAN AGAMA KECAMATAN SOREANG",
+            "total": 1
+          },
+          {
+            "label": "Dinas Ketenagakerjaan Kabupaten Bandung",
+            "total": 1
+          },
+          {
+            "label": "KEPOLISIAN NEGARA REPUBLIK INDONESIA DAERAH JAWA BARAT RESOR KOTA BANDUNG",
+            "total": 1
+          },
+          {
+            "label": "Panitia Penyelenggara Peringatan Hari Ibu (PHI) Ke-98 Tingkat Kabupaten Bandung Tahun 2026",
+            "total": 1
+          },
+          {
+            "label": "Kantor Pelayanan Pajak Pratama Soreang",
+            "total": 1
+          },
+          {
+            "label": "Badan Pendapatan Daerah Kabupaten Bandung",
+            "total": 1
+          },
+          {
+            "label": "GUBERNUR JAWA BARAT",
+            "total": 1
+          },
+          {
+            "label": "Pemerintah Desa Soreang",
+            "total": 1
+          },
+          {
+            "label": "Dinas Ketahanan Pangan dan Perikanan Kabupaten Bandung",
+            "total": 1
+          },
+          {
+            "label": "Dinas Pariwisata dan Ekonomi Kreatif Kabupaten Bandung",
+            "total": 1
+          },
+          {
+            "label": "PEMERINTAH KABUPATEN BANDUNG KECAMATAN SOREANG DESA KARAMAT MULYA",
+            "total": 1
           }
         ],
         "perPic": [
@@ -1074,35 +1165,35 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "dailyText": {
       "data": {
-        "date": "2026-12-17",
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Kamis, 17 Desember 2026*\n\nWaktu : 08.30 s.d Selesai\nAcara : Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat\nTempat : Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912\nYang Melaksanakan : -\n\nWaktu : 10.00 s.d Selesai\nAcara : Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung\nTempat : Masjid Agung AI-Fathu Komplek Pemkab Bandung\nYang Melaksanakan : -\n\nWaktu : 13.00 s.d Selesai\nAcara : Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027\nTempat : Aula Desa Soreang\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "date": "2026-12-18",
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Jum'at, 18 Desember 2026*\n\nWaktu : 08.00 s.d Selesai\nAcara : Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM)\nTempat : Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung\nYang Melaksanakan : -\n\nWaktu : 09.00 s.d Selesai\nAcara : Rapat Teknis Peserta Fashion Show pada Rangkaian Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026\nTempat : Zoom Meeting (tautan rapat disembunyikan)\nYang Melaksanakan : -\n\nWaktu : 15.00 s.d Selesai\nAcara : Undangan Isra Mi'raj\nTempat : Masjid Agung Al-Fathu Komplek Pemkab Bandung\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "weekly": {
       "data": {
         "weekStart": "2026-12-14",
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-14 s.d. 2026-12-20\n\nSenin, 2026-12-14\n  13:00 s.d. Selesai  Undangan Kick Off Masjid Ramah Musafir — Masjid Besar Kecamatan Soreang (PIC: -)\n\nSelasa, 2026-12-15\n  07:30 s.d. Selesai  Undangan Sosialisasi Peraturan Daerah Kabupaten Bandung Nomor 2 Tahun 2026 tentang Pengelolaan Barang Milik Daerah, dan Go Live Digitalisasi Sistem Manajemen Tata Kelola Aset Terintegrasi (SIMASKET) — Grand Pasundan Covention Hotel, Jl. Peta No.147 - 149, Suka Asih, Kec. Bojongloa Kaler, Kota Bandung, Jawa Barat (PIC: -)\n  08:00 s.d. Selesai  Bimbingan Teknis Penggunaan Aplikasi Sipandu Bedas — Gedung Oryza Sativa Dinas Pertanian Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Penyerahan Sarpras GBK Bedas Digital — Ruang Rapat Lantai 2 Disnaker Kabupaten Bandung (PIC: -)\n  09:00 s.d. Selesai  undangan rakor lintas sektoral Ops Lilin 2026 — Ruangan Sabilulungan Polresta Bandung (PIC: -)\n  09:00 s.d. Selesai  Rapat Persiapan Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026 — Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n  09:00 s.d. Selesai  Kelas Edukasi Perpajakan Instansi Pemerintah — Bale Riung KPP Pratama Soreang (PIC: -)\n\nRabu, 2026-12-16\n  07:30 s.d. Selesai  Undangan Puncak Anugerah Pendidikan Sawala Cendekia — Gedung Moch. Toha Komplek Pemda Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Sosialisasi Program GEMPAR yang akan diselaraskan dengan Program Sejahterakan Pekerja Sekitar Anda (SERTAKAN ASN) — Gedung Karawitan, Lt. 9 Grand Sunshine Resort & Convention (PIC: -)\n  08:00 s.d. Selesai  Rapat Evaluasi dan Rencana Tindak Lanjut Hasil Inspeksi Kelayakan SPPG melalui Aplikasi BGN — Hotel Sutan Raja, Jl Raya Soreang No. 10, Kabupaten Bandung (PIC: -)\n  09:00–15:00  Undangan Rekonsiliasi Pajak Restoran (Bidang Pajak I) — Ruang Rapat Bapenda Lt.2 (PIC: -)\n  13:00 s.d. Selesai  Undangan Bimbingan Teknis Penginputan Usulan Aspirasi Desa/Kelurahan pada SIPD-RI dalam rangka Penyusunan RKPD Kabupaten Bandung Tahun 2028 — Perangkat Daerah dan Kecamatan: Ruang Rapat Manglayang Lt.2; Desa dan Kelurahan: Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n\nKamis, 2026-12-17\n  08:30 s.d. Selesai  Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat — Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912 (PIC: -)\n  10:00 s.d. Selesai  Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung — Masjid Agung AI-Fathu Komplek Pemkab Bandung (PIC: -)\n  13:00 s.d. Selesai  Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027 — Aula Desa Soreang (PIC: -)\n\nJumat, 2026-12-18\n  08:00 s.d. Selesai  Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM) — Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung (PIC: -)\n  15:00 s.d. Selesai  Undangan Isra Mi'raj — Masjid Agung Al-Fathu Komplek Pemkab Bandung (PIC: -)\n\nSabtu, 2026-12-19\n  15:00 s.d. Selesai  Permohonan NaraSumber (2 Orang) — Ballroom Hotel Pantai Indah Timur (PIC: -)"
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-14 s.d. 2026-12-20\n\nSenin, 2026-12-14\n  13:00 s.d. Selesai  Undangan Kick Off Masjid Ramah Musafir — Masjid Besar Kecamatan Soreang (PIC: -)\n\nSelasa, 2026-12-15\n  07:30 s.d. Selesai  Undangan Sosialisasi Peraturan Daerah Kabupaten Bandung Nomor 2 Tahun 2026 tentang Pengelolaan Barang Milik Daerah, dan Go Live Digitalisasi Sistem Manajemen Tata Kelola Aset Terintegrasi (SIMASKET) — Grand Pasundan Covention Hotel, Jl. Peta No.147 - 149, Suka Asih, Kec. Bojongloa Kaler, Kota Bandung, Jawa Barat (PIC: -)\n  08:00 s.d. Selesai  Bimbingan Teknis Penggunaan Aplikasi Sipandu Bedas — Gedung Oryza Sativa Dinas Pertanian Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Penyerahan Sarpras GBK Bedas Digital — Ruang Rapat Lantai 2 Disnaker Kabupaten Bandung (PIC: -)\n  09:00 s.d. Selesai  undangan rakor lintas sektoral Ops Lilin 2026 — Ruangan Sabilulungan Polresta Bandung (PIC: -)\n  09:00 s.d. Selesai  Rapat Persiapan Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026 — Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n  09:00 s.d. Selesai  Kelas Edukasi Perpajakan Instansi Pemerintah — Bale Riung KPP Pratama Soreang (PIC: -)\n\nRabu, 2026-12-16\n  07:30 s.d. Selesai  Undangan Puncak Anugerah Pendidikan Sawala Cendekia — Gedung Moch. Toha Komplek Pemda Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Sosialisasi Program GEMPAR yang akan diselaraskan dengan Program Sejahterakan Pekerja Sekitar Anda (SERTAKAN ASN) — Gedung Karawitan, Lt. 9 Grand Sunshine Resort & Convention (PIC: -)\n  08:00 s.d. Selesai  Rapat Evaluasi dan Rencana Tindak Lanjut Hasil Inspeksi Kelayakan SPPG melalui Aplikasi BGN — Hotel Sutan Raja, Jl Raya Soreang No. 10, Kabupaten Bandung (PIC: -)\n  09:00–15:00  Undangan Rekonsiliasi Pajak Restoran (Bidang Pajak I) — Ruang Rapat Bapenda Lt.2 (PIC: -)\n  13:00 s.d. Selesai  Undangan Bimbingan Teknis Penginputan Usulan Aspirasi Desa/Kelurahan pada SIPD-RI dalam rangka Penyusunan RKPD Kabupaten Bandung Tahun 2028 — Perangkat Daerah dan Kecamatan: Ruang Rapat Manglayang Lt.2; Desa dan Kelurahan: Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n\nKamis, 2026-12-17\n  08:30 s.d. Selesai  Undangan Rapat Koordinasi Daerah (Rakorda) Program Budi Daya Ikan Tematik di Provinsi Jawa Barat — Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912 (PIC: -)\n  10:00 s.d. Selesai  Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung — Masjid Agung AI-Fathu Komplek Pemkab Bandung (PIC: -)\n  13:00 s.d. Selesai  Undangan Musyawarah Perencanaan Pembangunan Desa (Musrenbang Desa) Tahun Anggaran 2027 — Aula Desa Soreang (PIC: -)\n\nJumat, 2026-12-18\n  08:00 s.d. Selesai  Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM) — Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung (PIC: -)\n  09:00 s.d. Selesai  Rapat Teknis Peserta Fashion Show pada Rangkaian Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026 — Zoom Meeting (tautan rapat disembunyikan) (PIC: -)\n  15:00 s.d. Selesai  Undangan Isra Mi'raj — Masjid Agung Al-Fathu Komplek Pemkab Bandung (PIC: -)\n\nSabtu, 2026-12-19\n  15:00 s.d. Selesai  Permohonan NaraSumber (2 Orang) — Ballroom Hotel Pantai Indah Timur (PIC: -)"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1167,6 +1258,9 @@
           },
           {
             "name": "Dinas Ketenagakerjaan Kabupaten Bandung"
+          },
+          {
+            "name": "Dinas Pariwisata dan Ekonomi Kreatif Kabupaten Bandung"
           },
           {
             "name": "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Bandung"
@@ -1312,7 +1406,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1351,7 +1445,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 17 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 18 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     }
