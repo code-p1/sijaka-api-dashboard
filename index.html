@@ -311,7 +311,7 @@ footer code{font-family:var(--font-mono);background:rgba(255,255,255,.1);padding
   <section class="blk" id="kegiatan">
     <div class="sec-head"><div class="grow">
       <h2>Semua Kegiatan</h2>
-      <p>Ditampilkan dari yang <b>terbaru</b>, 5 kegiatan pertama. Klik kartu untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
+      <p>Ditampilkan dari yang <b>terbaru</b>, 5 kegiatan pertama. Klik baris untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
     </div>
     <div class="toolbar"><input type="search" id="eventFilter" placeholder="Saring kegiatan…" aria-label="Saring kegiatan"></div></div>
     <div class="grid" id="eventGrid"></div>
@@ -325,7 +325,7 @@ footer code{font-family:var(--font-mono);background:rgba(255,255,255,.1);padding
   <section class="blk" id="surat">
     <div class="sec-head"><div class="grow">
       <h2>Surat Masuk</h2>
-      <p>Ditampilkan dari surat yang <b>terbaru diterima</b>, 5 surat pertama. Klik kartu untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
+      <p>Ditampilkan dari surat yang <b>terbaru diterima</b>, 5 surat pertama. Klik baris untuk detail, atau tekan <b>Lihat lebih banyak</b> untuk memanjangkan daftarnya.</p>
     </div>
     <div class="toolbar"><input type="search" id="invFilter" placeholder="Saring surat / pengirim…" aria-label="Saring surat masuk"></div></div>
     <div class="grid" id="invGrid"></div>
@@ -534,7 +534,7 @@ function setStatus(kind,text){
 function renderToday(list){
   state.today=list;
   $("#stToday").textContent=list.length;
-  $("#todaySub").textContent="Daftar kegiatan "+fmtDate(state.snapshotDate||todayJakarta())+", "+list.length+" kegiatan, urut jam mulai. Klik kartu untuk detail.";
+  $("#todaySub").textContent="Daftar kegiatan "+fmtDate(state.snapshotDate||todayJakarta())+", "+list.length+" kegiatan, urut jam mulai. Klik baris untuk detail.";
   $("#todayList").innerHTML=list.length?list.map((o,i)=>
     '<div class="tl-item"><div class="tl-time">'+esc(F.start(o)||"-")+"<small>"+esc(F.end(o)?(/^s\.d\./i.test(F.end(o))?F.end(o):"s.d. "+F.end(o)):"")+' WIB</small></div>'
     +'<div class="tl-rail"><span class="tl-dot'+(isLive(o)?" live":"")+'"></span></div>'
