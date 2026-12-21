@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T08:37:00+07:00",
+  "generatedAt": "2026-12-21T16:01:12+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 39,
-        "invitations": 39,
+        "events": 40,
+        "invitations": 40,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -621,6 +621,20 @@
           "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
         },
         {
+          "id": 40,
+          "title": "undangan apel gelar pasukan Ops Lilin Lodaya 2026",
+          "eventDate": "2026-12-22",
+          "date": "2026-12-22",
+          "startTime": "08.30",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Mapolresta Bandung",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "KEPOLISIAN NEGARA REPUBLIK INDONESIA DAERAH JAWA BARAT RESOR KOTA BANDUNG"
+        },
+        {
           "id": 38,
           "title": "Undangan Kegiatan Gebyar Pasosore Bedas",
           "eventDate": "2026-12-23",
@@ -647,6 +661,19 @@
     "invitations": {
       "data": [
         {
+          "id": 47,
+          "subject": "undangan apel gelar pasukan Ops Lilin Lodaya 2026",
+          "eventDate": "2026-12-22",
+          "date": "2026-12-22",
+          "startTime": "08.30",
+          "venueName": "Mapolresta Bandung",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-20",
+          "receivedAt": "2026-12-21",
+          "senderName": "KEPOLISIAN NEGARA REPUBLIK INDONESIA DAERAH JAWA BARAT RESOR KOTA BANDUNG",
+          "letterNumber": "B/1307/XII/OPS.1.2.4./2026"
+        },
+        {
           "id": 46,
           "subject": "Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang",
           "eventDate": "2026-12-21",
@@ -654,7 +681,10 @@
           "startTime": "08.00",
           "venueName": "SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang",
           "status": "Terkonfirmasi",
-          "senderName": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang"
+          "letterDate": "2026-12-18",
+          "receivedAt": "2026-12-21",
+          "senderName": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang",
+          "letterNumber": "421.2/074/SD-LM/XII/2026"
         },
         {
           "id": 45,
@@ -1160,13 +1190,13 @@
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 39,
-        "totalSuratTerkonfirmasi": 39,
+        "totalKegiatan": 40,
+        "totalSuratTerkonfirmasi": 40,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 23
+            "total": 24
           },
           {
             "label": "Kunjungan",
@@ -1231,6 +1261,10 @@
             "total": 2
           },
           {
+            "label": "KEPOLISIAN NEGARA REPUBLIK INDONESIA DAERAH JAWA BARAT RESOR KOTA BANDUNG",
+            "total": 2
+          },
+          {
             "label": "BUPATI BANDUNG",
             "total": 1
           },
@@ -1252,10 +1286,6 @@
           },
           {
             "label": "Dinas Ketenagakerjaan Kabupaten Bandung",
-            "total": 1
-          },
-          {
-            "label": "KEPOLISIAN NEGARA REPUBLIK INDONESIA DAERAH JAWA BARAT RESOR KOTA BANDUNG",
             "total": 1
           },
           {
@@ -1337,8 +1367,8 @@
     "weekly": {
       "data": {
         "weekStart": "2026-12-21",
-        "eventCount": 6,
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-21 s.d. 2026-12-27\n\nSenin, 2026-12-21\n  07:00 s.d. Selesai  Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026, Gedung Dewi Sartika Komplek Pemkab Bandung (PIC: -)\n  08:00 s.d. Selesai  Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan, Ruang Rapat DPMD Kab. Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang, SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026, Gedung Moch. Toha Pemkab Bandung (PIC: -)\n\nSelasa, 2026-12-22\n  07:30 s.d. Selesai  Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026, Dome Bale Rame Soreang (PIC: -)\n\nRabu, 2026-12-23\n  13:00 s.d. Selesai  Undangan Kegiatan Gebyar Pasosore Bedas, Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung (PIC: -)\n"
+        "eventCount": 7,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-21 s.d. 2026-12-27\n\nSenin, 2026-12-21\n  07:00 s.d. Selesai  Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026, Gedung Dewi Sartika Komplek Pemkab Bandung (PIC: -)\n  08:00 s.d. Selesai  Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan, Ruang Rapat DPMD Kab. Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang, SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026, Gedung Moch. Toha Pemkab Bandung (PIC: -)\n\nSelasa, 2026-12-22\n  07:30 s.d. Selesai  Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026, Dome Bale Rame Soreang (PIC: -)\n  08:30 s.d. Selesai  undangan apel gelar pasukan Ops Lilin Lodaya 2026, Mapolresta Bandung (PIC: -)\n\nRabu, 2026-12-23\n  13:00 s.d. Selesai  Undangan Kegiatan Gebyar Pasosore Bedas, Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung (PIC: -)\n"
       },
       "meta": {
         "readOnly": true,
@@ -1520,6 +1550,9 @@
           },
           {
             "name": "Hotel Sutan Raja, Jl Raya Soreang No. 10, Kabupaten Bandung"
+          },
+          {
+            "name": "Mapolresta Bandung"
           },
           {
             "name": "Masjid Agung AI-Fathu Komplek Pemkab Bandung"
