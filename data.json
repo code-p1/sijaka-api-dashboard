@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:31:37+07:00",
+  "generatedAt": "2026-12-21T08:37:00+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 38,
-        "invitations": 38,
+        "events": 39,
+        "invitations": 39,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -55,6 +55,20 @@
           "venueName": "Ruang Rapat DPMD Kab. Bandung",
           "status": "Dijadwal ulang",
           "senderName": "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Bandung"
+        },
+        {
+          "id": 39,
+          "title": "Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang",
+          "eventDate": "2026-12-21",
+          "date": "2026-12-21",
+          "startTime": "08.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang",
+          "status": "Terjadwal",
+          "senderName": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB"
         },
         {
           "id": 35,
@@ -567,6 +581,20 @@
           "senderName": "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Bandung"
         },
         {
+          "id": 39,
+          "title": "Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang",
+          "eventDate": "2026-12-21",
+          "date": "2026-12-21",
+          "startTime": "08.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang",
+          "status": "Terjadwal",
+          "senderName": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB"
+        },
+        {
           "id": 35,
           "title": "Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026",
           "eventDate": "2026-12-21",
@@ -618,6 +646,16 @@
     },
     "invitations": {
       "data": [
+        {
+          "id": 46,
+          "subject": "Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang",
+          "eventDate": "2026-12-21",
+          "date": "2026-12-21",
+          "startTime": "08.00",
+          "venueName": "SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang",
+          "status": "Terkonfirmasi",
+          "senderName": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang"
+        },
         {
           "id": 45,
           "subject": "Undangan Kegiatan Gebyar Pasosore Bedas",
@@ -723,17 +761,17 @@
           "letterNumber": "989/TU.04/DKP"
         },
         {
-          "id": 35,
-          "subject": "Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM)",
-          "eventDate": "2026-12-18",
-          "date": "2026-12-18",
-          "startTime": "08.00",
-          "venueName": "Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung",
+          "id": 37,
+          "subject": "Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung",
+          "eventDate": "2026-12-17",
+          "date": "2026-12-17",
+          "startTime": "10.00",
+          "venueName": "Masjid Agung AI-Fathu Komplek Pemkab Bandung",
           "status": "Terkonfirmasi",
-          "letterDate": "2026-12-15",
+          "letterDate": "2026-12-16",
           "receivedAt": "2026-12-16",
-          "senderName": "Dinas Ketahanan Pangan dan Perikanan Kabupaten Bandung",
-          "letterNumber": "500.1.4.1/7171/Dispakan/2026"
+          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH",
+          "letterNumber": "400.14.1.3/10325/2885/ BKPSDM"
         },
         {
           "id": 36,
@@ -749,17 +787,17 @@
           "letterNumber": "100.3./098-Des/Srg/12/2026"
         },
         {
-          "id": 37,
-          "subject": "Siraman Rohani bagi ASN di Lingkungan Pemerintah Kabupaten Bandung",
-          "eventDate": "2026-12-17",
-          "date": "2026-12-17",
-          "startTime": "10.00",
-          "venueName": "Masjid Agung AI-Fathu Komplek Pemkab Bandung",
+          "id": 35,
+          "subject": "Pelaksanaan Kegiatan Gerakan Pangan Murah (GPM)",
+          "eventDate": "2026-12-18",
+          "date": "2026-12-18",
+          "startTime": "08.00",
+          "venueName": "Pusat Pengelolaan Pendapatan Wilayah Kabupaten Bandung II Soreang (SAMSAT SOREANG) Jl. Raya Gading Tutuka, Cingcin, Kec. Soreang, Kabupaten Bandung",
           "status": "Terkonfirmasi",
-          "letterDate": "2026-12-16",
+          "letterDate": "2026-12-15",
           "receivedAt": "2026-12-16",
-          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH",
-          "letterNumber": "400.14.1.3/10325/2885/ BKPSDM"
+          "senderName": "Dinas Ketahanan Pangan dan Perikanan Kabupaten Bandung",
+          "letterNumber": "500.1.4.1/7171/Dispakan/2026"
         },
         {
           "id": 34,
@@ -801,19 +839,6 @@
           "letterNumber": "UND-330/KPP.0913/2026"
         },
         {
-          "id": 30,
-          "subject": "Rapat Persiapan Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026",
-          "eventDate": "2026-12-15",
-          "date": "2026-12-15",
-          "startTime": "09.00",
-          "venueName": "Zoom Meeting (tautan rapat disembunyikan)",
-          "status": "Terkonfirmasi",
-          "letterDate": "2026-12-11",
-          "receivedAt": "2026-12-15",
-          "senderName": "Panitia Penyelenggara Peringatan Hari Ibu (PHI) Ke-98 Tingkat Kabupaten Bandung Tahun 2026",
-          "letterNumber": "400.10.4.2/017/PP/PHI 2026"
-        },
-        {
           "id": 31,
           "subject": "Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan",
           "eventDate": "2026-12-21",
@@ -825,6 +850,19 @@
           "receivedAt": "2026-12-15",
           "senderName": "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Bandung",
           "letterNumber": "400.10.2.4/167/1445/Bid.ADPemdes"
+        },
+        {
+          "id": 30,
+          "subject": "Rapat Persiapan Peringatan Hari Ibu Tingkat Kabupaten Bandung Tahun 2026",
+          "eventDate": "2026-12-15",
+          "date": "2026-12-15",
+          "startTime": "09.00",
+          "venueName": "Zoom Meeting (tautan rapat disembunyikan)",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-11",
+          "receivedAt": "2026-12-15",
+          "senderName": "Panitia Penyelenggara Peringatan Hari Ibu (PHI) Ke-98 Tingkat Kabupaten Bandung Tahun 2026",
+          "letterNumber": "400.10.4.2/017/PP/PHI 2026"
         },
         {
           "id": 29,
@@ -1122,13 +1160,13 @@
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 38,
-        "totalSuratTerkonfirmasi": 38,
+        "totalKegiatan": 39,
+        "totalSuratTerkonfirmasi": 39,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 22
+            "total": 23
           },
           {
             "label": "Kunjungan",
@@ -1255,6 +1293,10 @@
           {
             "label": "Dinas Kebudayaan Kabupaten Bandung",
             "total": 1
+          },
+          {
+            "label": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang",
+            "total": 1
           }
         ],
         "perPic": [
@@ -1280,8 +1322,8 @@
     "dailyText": {
       "data": {
         "date": "2026-12-21",
-        "eventCount": 3,
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Senin, 21 Desember 2026*\n\nWaktu : 07.00 s.d Selesai\nAcara : Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026\nTempat : Gedung Dewi Sartika Komplek Pemkab Bandung\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan\nTempat : Ruang Rapat DPMD Kab. Bandung\nYang Melaksanakan : -\n\nWaktu : 09.00 s.d Selesai\nAcara : Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026\nTempat : Gedung Moch. Toha Pemkab Bandung\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "eventCount": 4,
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Senin, 21 Desember 2026*\n\nWaktu : 07.00 s.d Selesai\nAcara : Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026\nTempat : Gedung Dewi Sartika Komplek Pemkab Bandung\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan\nTempat : Ruang Rapat DPMD Kab. Bandung\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang\nTempat : SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang\nYang Melaksanakan : -\n\nWaktu : 09.00 s.d Selesai\nAcara : Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026\nTempat : Gedung Moch. Toha Pemkab Bandung\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
@@ -1295,7 +1337,8 @@
     "weekly": {
       "data": {
         "weekStart": "2026-12-21",
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-21 s.d. 2026-12-27\n\nSenin, 2026-12-21\n  07:00 s.d. Selesai  Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026, Gedung Dewi Sartika Komplek Pemkab Bandung (PIC: -)\n  08:00 s.d. Selesai  Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan, Ruang Rapat DPMD Kab. Bandung (PIC: -)\n  09:00 s.d. Selesai  Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026, Gedung Moch. Toha Pemkab Bandung (PIC: -)\n\nSelasa, 2026-12-22\n  07:30 s.d. Selesai  Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026, Dome Bale Rame Soreang (PIC: -)\n\nRabu, 2026-12-23\n  13:00 s.d. Selesai  Undangan Kegiatan Gebyar Pasosore Bedas, Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung (PIC: -)"
+        "eventCount": 6,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-21 s.d. 2026-12-27\n\nSenin, 2026-12-21\n  07:00 s.d. Selesai  Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026, Gedung Dewi Sartika Komplek Pemkab Bandung (PIC: -)\n  08:00 s.d. Selesai  Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan, Ruang Rapat DPMD Kab. Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang, SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026, Gedung Moch. Toha Pemkab Bandung (PIC: -)\n\nSelasa, 2026-12-22\n  07:30 s.d. Selesai  Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026, Dome Bale Rame Soreang (PIC: -)\n\nRabu, 2026-12-23\n  13:00 s.d. Selesai  Undangan Kegiatan Gebyar Pasosore Bedas, Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung (PIC: -)\n"
       },
       "meta": {
         "readOnly": true,
@@ -1408,6 +1451,9 @@
             "name": "PEMERINTAH KABUPATEN BANDUNG KECAMATAN SOREANG DESA KARAMAT MULYA"
           },
           {
+            "name": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang"
+          },
+          {
             "name": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
           },
           {
@@ -1516,6 +1562,9 @@
           },
           {
             "name": "Ruangan Sabilulungan Polresta Bandung"
+          },
+          {
+            "name": "SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang"
           },
           {
             "name": "Unit Kerja Masing-masing"
