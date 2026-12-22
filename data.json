@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:52:41+07:00",
+  "generatedAt": "2026-12-22T15:59:07+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -508,8 +508,8 @@
           "endTimeUntilDone": true,
           "venueName": "Masjid Agung Al-Fathu Komplek Pemkab Bandung",
           "status": "Terjadwal",
-          "categoryName": "Upacara",
-          "categoryColor": "#B3372A",
+          "categoryName": "Siroh",
+          "categoryColor": "#50ff00",
           "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
         },
         {
