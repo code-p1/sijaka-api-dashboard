@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T06:33:17+07:00",
+  "generatedAt": "2026-12-22T14:52:41+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 40,
-        "invitations": 40,
+        "events": 44,
+        "invitations": 44,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -607,6 +607,60 @@
           "senderName": "KEPOLISIAN NEGARA REPUBLIK INDONESIA DAERAH JAWA BARAT RESOR KOTA BANDUNG"
         },
         {
+          "id": 43,
+          "title": "Undangan Konkercab I PGRI Cabang Soreang",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "07.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung PKG Kecamatan Soreang",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Persatuan Guru Republik Indonesia (PGRI) Pengurus Cabang Soreang"
+        },
+        {
+          "id": 42,
+          "title": "Rapat Koordinasi Penyusunan LKPJ Bupati Bandung ATA 2026",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "07.30",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
+        },
+        {
+          "id": 44,
+          "title": "Undangan Serah Terima Jabatan (Sertijab) Kepala Desa PAW Desa Pamekaran",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "08.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Aula Desa Pamekaran",
+          "status": "Terjadwal",
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Cingcin"
+        },
+        {
+          "id": 41,
+          "title": "Penyampaian Hasil Penilaian Maturitas Manajemen Risiko Perangkat Daerah dan Kecamatan Tahun 2026 atas Penyusunan Dokumen Manajemen Risiko Tahun 2027.",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "08.30",
+          "endTime": "12.00",
+          "endTimeUntilDone": false,
+          "venueName": "Ruang Integritas Inspektorat Daerah Kabupaten Bandung",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Inspektorat Daerah Kabupaten Bandung"
+        },
+        {
           "id": 38,
           "title": "Undangan Kegiatan Gebyar Pasosore Bedas",
           "eventDate": "2026-12-23",
@@ -632,6 +686,58 @@
     },
     "invitations": {
       "data": [
+        {
+          "id": 52,
+          "subject": "Undangan Serah Terima Jabatan (Sertijab) Kepala Desa PAW Desa Pamekaran",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "08.00",
+          "venueName": "Aula Desa Pamekaran",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-21",
+          "receivedAt": "2026-12-22",
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Cingcin",
+          "letterNumber": "100.3./1506/PEM/2026"
+        },
+        {
+          "id": 50,
+          "subject": "Undangan Konkercab I PGRI Cabang Soreang",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "07.00",
+          "venueName": "Gedung PKG Kecamatan Soreang",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-18",
+          "receivedAt": "2026-12-22",
+          "senderName": "Persatuan Guru Republik Indonesia (PGRI) Pengurus Cabang Soreang",
+          "letterNumber": "004/Und/KBD/0437/XXIII/2026"
+        },
+        {
+          "id": 49,
+          "subject": "Rapat Koordinasi Penyusunan LKPJ Bupati Bandung ATA 2026",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "07.30",
+          "venueName": "Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-22",
+          "receivedAt": "2026-12-22",
+          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH",
+          "letterNumber": "400.14.1.3/10386/2937/ADBANG"
+        },
+        {
+          "id": 48,
+          "subject": "Penyampaian Hasil Penilaian Maturitas Manajemen Risiko Perangkat Daerah dan Kecamatan Tahun 2026 atas Penyusunan Dokumen Manajemen Risiko Tahun 2027.",
+          "eventDate": "2026-12-23",
+          "date": "2026-12-23",
+          "startTime": "08.30",
+          "venueName": "Ruang Integritas Inspektorat Daerah Kabupaten Bandung",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-20",
+          "receivedAt": "2026-12-22",
+          "senderName": "Inspektorat Daerah Kabupaten Bandung",
+          "letterNumber": "100.1.2./3827/Irban IV"
+        },
         {
           "id": 47,
           "subject": "undangan apel gelar pasukan Ops Lilin Lodaya 2026",
@@ -1162,36 +1268,36 @@
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 40,
-        "totalSuratTerkonfirmasi": 40,
+        "totalKegiatan": 44,
+        "totalSuratTerkonfirmasi": 44,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 24
+            "total": 27
+          },
+          {
+            "label": "Tanpa kategori",
+            "total": 5
           },
           {
             "label": "Kunjungan",
             "total": 4
           },
           {
-            "label": "Tanpa kategori",
-            "total": 4
-          },
-          {
-            "label": "Upacara",
-            "total": 3
-          },
-          {
             "label": "Sosialisasi",
             "total": 2
           },
           {
-            "label": "Bimbingan Teknis",
-            "total": 1
+            "label": "Siroh",
+            "total": 2
           },
           {
-            "label": "Siroh",
+            "label": "Upacara",
+            "total": 2
+          },
+          {
+            "label": "Bimbingan Teknis",
             "total": 1
           },
           {
@@ -1202,14 +1308,14 @@
         "perPengirim": [
           {
             "label": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH",
-            "total": 8
-          },
-          {
-            "label": "Tanpa surat / internal",
-            "total": 2
+            "total": 9
           },
           {
             "label": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Cingcin",
+            "total": 3
+          },
+          {
+            "label": "Tanpa surat / internal",
             "total": 2
           },
           {
@@ -1293,11 +1399,19 @@
             "total": 1
           },
           {
-            "label": "Dinas Kebudayaan Kabupaten Bandung",
+            "label": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang",
             "total": 1
           },
           {
-            "label": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang",
+            "label": "Persatuan Guru Republik Indonesia (PGRI) Pengurus Cabang Soreang",
+            "total": 1
+          },
+          {
+            "label": "Inspektorat Daerah Kabupaten Bandung",
+            "total": 1
+          },
+          {
+            "label": "Dinas Kebudayaan Kabupaten Bandung",
             "total": 1
           }
         ],
@@ -1339,8 +1453,8 @@
     "weekly": {
       "data": {
         "weekStart": "2026-12-21",
-        "eventCount": 7,
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-21 s.d. 2026-12-27\n\nSenin, 2026-12-21\n  07:00 s.d. Selesai  Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026, Gedung Dewi Sartika Komplek Pemkab Bandung (PIC: -)\n  08:00 s.d. Selesai  Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan, Ruang Rapat DPMD Kab. Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang, SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026, Gedung Moch. Toha Pemkab Bandung (PIC: -)\n\nSelasa, 2026-12-22\n  07:30 s.d. Selesai  Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026, Dome Bale Rame Soreang (PIC: -)\n  08:30 s.d. Selesai  undangan apel gelar pasukan Ops Lilin Lodaya 2026, Mapolresta Bandung (PIC: -)\n\nRabu, 2026-12-23\n  13:00 s.d. Selesai  Undangan Kegiatan Gebyar Pasosore Bedas, Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung (PIC: -)\n"
+        "eventCount": 11,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-21 s.d. 2026-12-27\n\nSenin, 2026-12-21\n  07:00 s.d. Selesai  Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026, Gedung Dewi Sartika Komplek Pemkab Bandung (PIC: -)\n  08:00 s.d. Selesai  Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan, Ruang Rapat DPMD Kab. Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang, SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026, Gedung Moch. Toha Pemkab Bandung (PIC: -)\n\nSelasa, 2026-12-22\n  07:30 s.d. Selesai  Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026, Dome Bale Rame Soreang (PIC: -)\n  08:30 s.d. Selesai  undangan apel gelar pasukan Ops Lilin Lodaya 2026, Mapolresta Bandung (PIC: -)\n\nRabu, 2026-12-23\n  07:00 s.d. Selesai  Undangan Konkercab I PGRI Cabang Soreang, Gedung PKG Kecamatan Soreang (PIC: -)\n  07:30 s.d. Selesai  Rapat Koordinasi Penyusunan LKPJ Bupati Bandung ATA 2026, Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Serah Terima Jabatan (Sertijab) Kepala Desa PAW Desa Pamekaran, Aula Desa Pamekaran (PIC: -)\n  08:30–12:00  Penyampaian Hasil Penilaian Maturitas Manajemen Risiko Perangkat Daerah dan Kecamatan Tahun 2026 atas Penyusunan Dokumen Manajemen Risiko Tahun 2027., Ruang Integritas Inspektorat Daerah Kabupaten Bandung (PIC: -)\n  13:00 s.d. Selesai  Undangan Kegiatan Gebyar Pasosore Bedas, Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung (PIC: -)"
       },
       "meta": {
         "readOnly": true,
@@ -1426,6 +1540,9 @@
             "name": "GUBERNUR JAWA BARAT"
           },
           {
+            "name": "Inspektorat Daerah Kabupaten Bandung"
+          },
+          {
             "name": "Kantor Pelayanan Pajak Pratama Soreang"
           },
           {
@@ -1457,6 +1574,9 @@
           },
           {
             "name": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
+          },
+          {
+            "name": "Persatuan Guru Republik Indonesia (PGRI) Pengurus Cabang Soreang"
           },
           {
             "name": "Sekretariat Daerah Kabupaten Bandung"
@@ -1512,7 +1632,13 @@
             "name": "Gedung Moch. Toha Pemkab Bandung"
           },
           {
+            "name": "Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung"
+          },
+          {
             "name": "Gedung Oryza Sativa Dinas Pertanian Kabupaten Bandung"
+          },
+          {
+            "name": "Gedung PKG Kecamatan Soreang"
           },
           {
             "name": "Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912"
@@ -1543,6 +1669,9 @@
           },
           {
             "name": "R. Rapat Manglayang Bapperida"
+          },
+          {
+            "name": "Ruang Integritas Inspektorat Daerah Kabupaten Bandung"
           },
           {
             "name": "Ruang Kacapi Asisten Administrasi Umum Sekretariat Daerah"
