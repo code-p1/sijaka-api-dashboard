@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:01:12+07:00",
+  "generatedAt": "2026-12-22T06:33:17+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -24,65 +24,37 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "today": {
       "data": [
         {
-          "id": 37,
-          "title": "Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026",
-          "eventDate": "2026-12-21",
-          "date": "2026-12-21",
-          "startTime": "07.00",
+          "id": 36,
+          "title": "Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026",
+          "eventDate": "2026-12-22",
+          "date": "2026-12-22",
+          "startTime": "07.30",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Gedung Dewi Sartika Komplek Pemkab Bandung",
+          "venueName": "Dome Bale Rame Soreang",
           "status": "Terjadwal",
-          "categoryName": "Upacara",
-          "categoryColor": "#B3372A",
           "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
         },
         {
-          "id": 24,
-          "title": "Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan",
-          "eventDate": "2026-12-21",
-          "date": "2026-12-21",
-          "startTime": "08.00",
+          "id": 40,
+          "title": "undangan apel gelar pasukan Ops Lilin Lodaya 2026",
+          "eventDate": "2026-12-22",
+          "date": "2026-12-22",
+          "startTime": "08.30",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Ruang Rapat DPMD Kab. Bandung",
-          "status": "Dijadwal ulang",
-          "senderName": "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Bandung"
-        },
-        {
-          "id": 39,
-          "title": "Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang",
-          "eventDate": "2026-12-21",
-          "date": "2026-12-21",
-          "startTime": "08.00",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang",
-          "status": "Terjadwal",
-          "senderName": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang",
-          "categoryName": "Rapat",
-          "categoryColor": "#2563EB"
-        },
-        {
-          "id": 35,
-          "title": "Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026",
-          "eventDate": "2026-12-21",
-          "date": "2026-12-21",
-          "startTime": "09.00",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "Gedung Moch. Toha Pemkab Bandung",
+          "venueName": "Mapolresta Bandung",
           "status": "Terjadwal",
           "categoryName": "Rapat",
           "categoryColor": "#2563EB",
-          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
+          "senderName": "KEPOLISIAN NEGARA REPUBLIK INDONESIA DAERAH JAWA BARAT RESOR KOTA BANDUNG"
         }
       ],
       "meta": {
@@ -90,7 +62,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -654,7 +626,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1183,7 +1155,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1345,22 +1317,22 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "dailyText": {
       "data": {
-        "date": "2026-12-21",
-        "eventCount": 4,
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Senin, 21 Desember 2026*\n\nWaktu : 07.00 s.d Selesai\nAcara : Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026\nTempat : Gedung Dewi Sartika Komplek Pemkab Bandung\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan\nTempat : Ruang Rapat DPMD Kab. Bandung\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang\nTempat : SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang\nYang Melaksanakan : -\n\nWaktu : 09.00 s.d Selesai\nAcara : Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026\nTempat : Gedung Moch. Toha Pemkab Bandung\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "date": "2026-12-22",
+        "eventCount": 2,
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Selasa, 22 Desember 2026*\n\nWaktu : 07.30 s.d Selesai\nAcara : Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026\nTempat : Dome Bale Rame Soreang\nYang Melaksanakan : -\n\nWaktu : 08.30 s.d Selesai\nAcara : undangan apel gelar pasukan Ops Lilin Lodaya 2026\nTempat : Mapolresta Bandung\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1375,7 +1347,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1612,7 +1584,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1651,7 +1623,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 21 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 22 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     }
