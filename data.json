@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:30:56+07:00",
+  "generatedAt": "2026-12-28T06:34:12+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -24,87 +24,18 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "today": {
-      "data": [
-        {
-          "id": 43,
-          "title": "Undangan Konkercab I PGRI Cabang Soreang",
-          "eventDate": "2026-12-23",
-          "date": "2026-12-23",
-          "startTime": "07.00",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "Gedung PKG Kecamatan Soreang",
-          "status": "Terjadwal",
-          "categoryName": "Rapat",
-          "categoryColor": "#2563EB",
-          "senderName": "Persatuan Guru Republik Indonesia (PGRI) Pengurus Cabang Soreang"
-        },
-        {
-          "id": 42,
-          "title": "Rapat Koordinasi Penyusunan LKPJ Bupati Bandung ATA 2026",
-          "eventDate": "2026-12-23",
-          "date": "2026-12-23",
-          "startTime": "07.30",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung",
-          "status": "Terjadwal",
-          "categoryName": "Rapat",
-          "categoryColor": "#2563EB",
-          "senderName": "PEMERINTAH KABUPATEN BANDUNG SEKRETARIAT DAERAH"
-        },
-        {
-          "id": 44,
-          "title": "Undangan Serah Terima Jabatan (Sertijab) Kepala Desa PAW Desa Pamekaran",
-          "eventDate": "2026-12-23",
-          "date": "2026-12-23",
-          "startTime": "08.00",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "Aula Desa Pamekaran",
-          "status": "Terjadwal",
-          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Cingcin"
-        },
-        {
-          "id": 41,
-          "title": "Penyampaian Hasil Penilaian Maturitas Manajemen Risiko Perangkat Daerah dan Kecamatan Tahun 2026 atas Penyusunan Dokumen Manajemen Risiko Tahun 2027.",
-          "eventDate": "2026-12-23",
-          "date": "2026-12-23",
-          "startTime": "08.30",
-          "endTime": "12.00",
-          "endTimeUntilDone": false,
-          "venueName": "Ruang Integritas Inspektorat Daerah Kabupaten Bandung",
-          "status": "Terjadwal",
-          "categoryName": "Rapat",
-          "categoryColor": "#2563EB",
-          "senderName": "Inspektorat Daerah Kabupaten Bandung"
-        },
-        {
-          "id": 38,
-          "title": "Undangan Kegiatan Gebyar Pasosore Bedas",
-          "eventDate": "2026-12-23",
-          "date": "2026-12-23",
-          "startTime": "13.00",
-          "endTime": "16.00",
-          "endTimeUntilDone": true,
-          "venueName": "Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung",
-          "status": "Terjadwal",
-          "categoryName": "Upacara",
-          "categoryColor": "#B3372A",
-          "senderName": "Dinas Kebudayaan Kabupaten Bandung"
-        }
-      ],
+      "data": [],
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -722,7 +653,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1303,7 +1234,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1473,37 +1404,37 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "dailyText": {
       "data": {
-        "date": "2026-12-23",
-        "eventCount": 5,
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Rabu, 23 Desember 2026*\n\nWaktu : 07.00 s.d Selesai\nAcara : Undangan Konkercab I PGRI Cabang Soreang\nTempat : Gedung PKG Kecamatan Soreang\nYang Melaksanakan : -\n\nWaktu : 07.30 s.d Selesai\nAcara : Rapat Koordinasi Penyusunan LKPJ Bupati Bandung ATA 2026\nTempat : Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung\nYang Melaksanakan : -\n\nWaktu : 08.00 s.d Selesai\nAcara : Undangan Serah Terima Jabatan (Sertijab) Kepala Desa PAW Desa Pamekaran\nTempat : Aula Desa Pamekaran\nYang Melaksanakan : -\n\nWaktu : 08.30 s.d 12.00\nAcara : Penyampaian Hasil Penilaian Maturitas Manajemen Risiko Perangkat Daerah dan Kecamatan Tahun 2026 atas Penyusunan Dokumen Manajemen Risiko Tahun 2027.\nTempat : Ruang Integritas Inspektorat Daerah Kabupaten Bandung\nYang Melaksanakan : -\n\nWaktu : 13.00 s.d Selesai\nAcara : Undangan Kegiatan Gebyar Pasosore Bedas\nTempat : Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "date": "2026-12-28",
+        "eventCount": 0,
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Senin, 28 Desember 2026*\n\nTidak ada kegiatan terjadwal pada tanggal ini.\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "weekly": {
       "data": {
-        "weekStart": "2026-12-21",
-        "eventCount": 11,
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-21 s.d. 2026-12-27\n\nSenin, 2026-12-21\n  07:00 s.d. Selesai  Undangan Pelantikan Kepala Desa Antar Waktu serta Peresmian dan Pengucapan Sumpah/Janji Anggota BPD Terpilih Tahun 2026, Gedung Dewi Sartika Komplek Pemkab Bandung (PIC: -)\n  08:00 s.d. Selesai  Asistensi Bantuan Keuangan Tahun Anggaran 2027 dan Rekonsiliasi Data Kepesertaan BPJS Ketenagakerjaan, Ruang Rapat DPMD Kab. Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Koordinasi dan Penandatanganan Nota Kesepahaman Kegiatan Revitalisasi SDN Lemburmuncang Kec. Soreang, SDN Lemburmuncang Kec. Soreang, Nyalindung Desa Soreang Kec. Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan Rapat Koordinasi Pemerintah Daerah Kabupaten Bandung Bulan Desember Tahun 2026, Gedung Moch. Toha Pemkab Bandung (PIC: -)\n\nSelasa, 2026-12-22\n  07:30 s.d. Selesai  Pemberitahuan - Upacara Peringatan Hari Ibu Ke-98 Tingkat Kabupaten Bandung Tahun 2026, Dome Bale Rame Soreang (PIC: -)\n  08:30 s.d. Selesai  undangan apel gelar pasukan Ops Lilin Lodaya 2026, Mapolresta Bandung (PIC: -)\n\nRabu, 2026-12-23\n  07:00 s.d. Selesai  Undangan Konkercab I PGRI Cabang Soreang, Gedung PKG Kecamatan Soreang (PIC: -)\n  07:30 s.d. Selesai  Rapat Koordinasi Penyusunan LKPJ Bupati Bandung ATA 2026, Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung (PIC: -)\n  08:00 s.d. Selesai  Undangan Serah Terima Jabatan (Sertijab) Kepala Desa PAW Desa Pamekaran, Aula Desa Pamekaran (PIC: -)\n  08:30–12:00  Penyampaian Hasil Penilaian Maturitas Manajemen Risiko Perangkat Daerah dan Kecamatan Tahun 2026 atas Penyusunan Dokumen Manajemen Risiko Tahun 2027., Ruang Integritas Inspektorat Daerah Kabupaten Bandung (PIC: -)\n  13:00 s.d. Selesai  Undangan Kegiatan Gebyar Pasosore Bedas, Gedong Budaya Soreang (GBS), Jl. Al-Fathu No.104, Pamekaran, Kec. Soreang, Kabupaten Bandung (PIC: -)"
+        "weekStart": "2026-12-28",
+        "eventCount": 0,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nTidak ada kegiatan pada minggu ini."
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1755,7 +1686,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1794,7 +1725,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 23 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     }
