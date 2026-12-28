@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:56:37+07:00",
+  "generatedAt": "2026-12-28T16:18:35+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 45,
-        "invitations": 45,
+        "events": 46,
+        "invitations": 46,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -675,6 +675,20 @@
           "categoryName": "Rapat",
           "categoryColor": "#2563EB",
           "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan"
+        },
+        {
+          "id": 46,
+          "title": "Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "10.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung Pusat UMKM Desa Soreang",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung"
         }
       ],
       "meta": {
@@ -688,6 +702,19 @@
     },
     "invitations": {
       "data": [
+        {
+          "id": 54,
+          "subject": "Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "10.00",
+          "venueName": "Gedung Pusat UMKM Desa Soreang",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-28",
+          "receivedAt": "2026-12-28",
+          "senderName": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung",
+          "letterNumber": "006-PANBPD"
+        },
         {
           "id": 53,
           "subject": "Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034",
@@ -1283,13 +1310,13 @@
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 45,
-        "totalSuratTerkonfirmasi": 45,
+        "totalKegiatan": 46,
+        "totalSuratTerkonfirmasi": 46,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 28
+            "total": 29
           },
           {
             "label": "Tanpa kategori",
@@ -1432,6 +1459,10 @@
           {
             "label": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan",
             "total": 1
+          },
+          {
+            "label": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung",
+            "total": 1
           }
         ],
         "perPic": [
@@ -1472,8 +1503,8 @@
     "weekly": {
       "data": {
         "weekStart": "2026-12-28",
-        "eventCount": 1,
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nSenin, 2026-12-28\n  09:00 s.d. Selesai  Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034, Aula Desa Panyirapan (PIC: -)"
+        "eventCount": 2,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nSenin, 2026-12-28\n  09:00 s.d. Selesai  Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034, Aula Desa Panyirapan (PIC: -)\n\nSelasa, 2026-12-29\n  10:00 s.d. Selesai  Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034, Gedung Pusat UMKM Desa Soreang (PIC: -)"
       },
       "meta": {
         "readOnly": true,
@@ -1574,6 +1605,9 @@
             "name": "Lembaga Konsultasi dan Bantuan Hukum Korps Pegawai Republik Indonesia (LKBH KORPRI) Kabupaten Bandung"
           },
           {
+            "name": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung"
+          },
+          {
             "name": "Panitia Penyelenggara Peringatan Hari Ibu (PHI) Ke-98 Tingkat Kabupaten Bandung Tahun 2026"
           },
           {
@@ -1664,6 +1698,9 @@
           },
           {
             "name": "Gedung PKG Kecamatan Soreang"
+          },
+          {
+            "name": "Gedung Pusat UMKM Desa Soreang"
           },
           {
             "name": "Gedung Sabilulungan Soreang, Jl. Al-Fathu No. 104, Pamekaran, Kec. Soreang, Kabupaten Bandung, Jawa Barat 40912"
