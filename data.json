@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:34:12+07:00",
+  "generatedAt": "2026-12-28T08:56:37+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 44,
-        "invitations": 44,
+        "events": 45,
+        "invitations": 45,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -29,7 +29,22 @@
       }
     },
     "today": {
-      "data": [],
+      "data": [
+        {
+          "id": 45,
+          "title": "Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034",
+          "eventDate": "2026-12-28",
+          "date": "2026-12-28",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Aula Desa Panyirapan",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan"
+        }
+      ],
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
@@ -646,6 +661,20 @@
           "categoryName": "Upacara",
           "categoryColor": "#B3372A",
           "senderName": "Dinas Kebudayaan Kabupaten Bandung"
+        },
+        {
+          "id": 45,
+          "title": "Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034",
+          "eventDate": "2026-12-28",
+          "date": "2026-12-28",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Aula Desa Panyirapan",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan"
         }
       ],
       "meta": {
@@ -659,6 +688,19 @@
     },
     "invitations": {
       "data": [
+        {
+          "id": 53,
+          "subject": "Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034",
+          "eventDate": "2026-12-28",
+          "date": "2026-12-28",
+          "startTime": "09.00",
+          "venueName": "Aula Desa Panyirapan",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-23",
+          "receivedAt": "2026-12-28",
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan",
+          "letterNumber": "102/Ds.Pany/XII/2026"
+        },
         {
           "id": 52,
           "subject": "Undangan Serah Terima Jabatan (Sertijab) Kepala Desa PAW Desa Pamekaran",
@@ -1241,13 +1283,13 @@
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 44,
-        "totalSuratTerkonfirmasi": 44,
+        "totalKegiatan": 45,
+        "totalSuratTerkonfirmasi": 45,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 27
+            "total": 28
           },
           {
             "label": "Tanpa kategori",
@@ -1386,6 +1428,10 @@
           {
             "label": "Dinas Kebudayaan Kabupaten Bandung",
             "total": 1
+          },
+          {
+            "label": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan",
+            "total": 1
           }
         ],
         "perPic": [
@@ -1411,8 +1457,8 @@
     "dailyText": {
       "data": {
         "date": "2026-12-28",
-        "eventCount": 0,
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Senin, 28 Desember 2026*\n\nTidak ada kegiatan terjadwal pada tanggal ini.\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "eventCount": 1,
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Senin, 28 Desember 2026*\n\nWaktu : 09.00 s.d Selesai\nAcara : Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034\nTempat : Aula Desa Panyirapan\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
@@ -1426,8 +1472,8 @@
     "weekly": {
       "data": {
         "weekStart": "2026-12-28",
-        "eventCount": 0,
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nTidak ada kegiatan pada minggu ini."
+        "eventCount": 1,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nSenin, 2026-12-28\n  09:00 s.d. Selesai  Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034, Aula Desa Panyirapan (PIC: -)"
       },
       "meta": {
         "readOnly": true,
@@ -1543,6 +1589,9 @@
             "name": "PEMERINTAH KABUPATEN BANDUNG KECAMATAN SOREANG DESA KARAMAT MULYA"
           },
           {
+            "name": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan"
+          },
+          {
             "name": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang"
           },
           {
@@ -1561,6 +1610,9 @@
           },
           {
             "name": "Aula Desa Pamekaran"
+          },
+          {
+            "name": "Aula Desa Panyirapan"
           },
           {
             "name": "Aula Desa Soreang"
