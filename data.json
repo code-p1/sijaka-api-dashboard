@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:18:35+07:00",
+  "generatedAt": "2026-12-29T06:31:03+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -24,25 +24,25 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "today": {
       "data": [
         {
-          "id": 45,
-          "title": "Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034",
-          "eventDate": "2026-12-28",
-          "date": "2026-12-28",
-          "startTime": "09.00",
+          "id": 46,
+          "title": "Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "10.00",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Aula Desa Panyirapan",
+          "venueName": "Gedung Pusat UMKM Desa Soreang",
           "status": "Terjadwal",
           "categoryName": "Rapat",
           "categoryColor": "#2563EB",
-          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan"
+          "senderName": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung"
         }
       ],
       "meta": {
@@ -50,7 +50,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -696,7 +696,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1303,7 +1303,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1481,22 +1481,22 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "dailyText": {
       "data": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "eventCount": 1,
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Senin, 28 Desember 2026*\n\nWaktu : 09.00 s.d Selesai\nAcara : Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034\nTempat : Aula Desa Panyirapan\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Selasa, 29 Desember 2026*\n\nWaktu : 10.00 s.d Selesai\nAcara : Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034\nTempat : Gedung Pusat UMKM Desa Soreang\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1511,7 +1511,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1775,7 +1775,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1814,7 +1814,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 28 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 29 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     }
