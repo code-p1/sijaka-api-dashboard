@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:31:03+07:00",
+  "generatedAt": "2026-12-29T07:58:59+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 46,
-        "invitations": 46,
+        "events": 48,
+        "invitations": 48,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -30,6 +30,34 @@
     },
     "today": {
       "data": [
+        {
+          "id": 47,
+          "title": "Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Panitia Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029"
+        },
+        {
+          "id": 48,
+          "title": "Undangan: Desk Rekonsiliasi Data Kepegawaian di Lingkungan Pemerintah Kabupaten Bandung",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Pemerintah Kabupaten Bandung Badan Kepegawaian dan Pengembangan Sumber Daya Manusia"
+        },
         {
           "id": 46,
           "title": "Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034",
@@ -677,6 +705,34 @@
           "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan"
         },
         {
+          "id": 47,
+          "title": "Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Panitia Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029"
+        },
+        {
+          "id": 48,
+          "title": "Undangan: Desk Rekonsiliasi Data Kepegawaian di Lingkungan Pemerintah Kabupaten Bandung",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "09.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Pemerintah Kabupaten Bandung Badan Kepegawaian dan Pengembangan Sumber Daya Manusia"
+        },
+        {
           "id": 46,
           "title": "Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034",
           "eventDate": "2026-12-29",
@@ -702,6 +758,29 @@
     },
     "invitations": {
       "data": [
+        {
+          "id": 56,
+          "subject": "Undangan: Desk Rekonsiliasi Data Kepegawaian di Lingkungan Pemerintah Kabupaten Bandung",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "09.00",
+          "venueName": "Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-28",
+          "receivedAt": "2026-12-29",
+          "senderName": "Pemerintah Kabupaten Bandung Badan Kepegawaian dan Pengembangan Sumber Daya Manusia"
+        },
+        {
+          "id": 55,
+          "subject": "Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029",
+          "eventDate": "2026-12-29",
+          "date": "2026-12-29",
+          "startTime": "09.00",
+          "venueName": "Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang",
+          "status": "Terkonfirmasi",
+          "receivedAt": "2026-12-29",
+          "senderName": "Panitia Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029"
+        },
         {
           "id": 54,
           "subject": "Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034",
@@ -1310,13 +1389,13 @@
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 46,
-        "totalSuratTerkonfirmasi": 46,
+        "totalKegiatan": 48,
+        "totalSuratTerkonfirmasi": 48,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 29
+            "total": 31
           },
           {
             "label": "Tanpa kategori",
@@ -1463,6 +1542,14 @@
           {
             "label": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung",
             "total": 1
+          },
+          {
+            "label": "Panitia Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029",
+            "total": 1
+          },
+          {
+            "label": "Pemerintah Kabupaten Bandung Badan Kepegawaian dan Pengembangan Sumber Daya Manusia",
+            "total": 1
           }
         ],
         "perPic": [
@@ -1488,8 +1575,8 @@
     "dailyText": {
       "data": {
         "date": "2026-12-29",
-        "eventCount": 1,
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Selasa, 29 Desember 2026*\n\nWaktu : 10.00 s.d Selesai\nAcara : Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034\nTempat : Gedung Pusat UMKM Desa Soreang\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "eventCount": 3,
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Selasa, 29 Desember 2026*\n\nWaktu : 09.00 s.d Selesai\nAcara : Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029\nTempat : Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang\nYang Melaksanakan : -\n\nWaktu : 09.00 s.d Selesai\nAcara : Undangan: Desk Rekonsiliasi Data Kepegawaian di Lingkungan Pemerintah Kabupaten Bandung\nTempat : Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung\nYang Melaksanakan : -\n\nWaktu : 10.00 s.d Selesai\nAcara : Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034\nTempat : Gedung Pusat UMKM Desa Soreang\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
@@ -1503,8 +1590,8 @@
     "weekly": {
       "data": {
         "weekStart": "2026-12-28",
-        "eventCount": 2,
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nSenin, 2026-12-28\n  09:00 s.d. Selesai  Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034, Aula Desa Panyirapan (PIC: -)\n\nSelasa, 2026-12-29\n  10:00 s.d. Selesai  Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034, Gedung Pusat UMKM Desa Soreang (PIC: -)"
+        "eventCount": 4,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nSenin, 2026-12-28\n  09:00 s.d. Selesai  Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034, Aula Desa Panyirapan (PIC: -)\n\nSelasa, 2026-12-29\n  09:00 s.d. Selesai  Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029, Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan: Desk Rekonsiliasi Data Kepegawaian di Lingkungan Pemerintah Kabupaten Bandung, Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung (PIC: -)\n  10:00 s.d. Selesai  Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034, Gedung Pusat UMKM Desa Soreang (PIC: -)"
       },
       "meta": {
         "readOnly": true,
@@ -1605,6 +1692,9 @@
             "name": "Lembaga Konsultasi dan Bantuan Hukum Korps Pegawai Republik Indonesia (LKBH KORPRI) Kabupaten Bandung"
           },
           {
+            "name": "Panitia Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029"
+          },
+          {
             "name": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung"
           },
           {
@@ -1615,6 +1705,9 @@
           },
           {
             "name": "Pemerintah Desa Soreang"
+          },
+          {
+            "name": "Pemerintah Kabupaten Bandung Badan Kepegawaian dan Pengembangan Sumber Daya Manusia"
           },
           {
             "name": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Cingcin"
@@ -1676,6 +1769,9 @@
             "name": "Gedung Dewi Sartika Komplek Pemkab Bandung"
           },
           {
+            "name": "Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung"
+          },
+          {
             "name": "Gedung Indoor Bedas, Komplek Stadion Si Jalak Harupat Kab Bandung"
           },
           {
@@ -1689,6 +1785,9 @@
           },
           {
             "name": "Gedung Moch. Toha Pemkab Bandung"
+          },
+          {
+            "name": "Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang"
           },
           {
             "name": "Gedung Mohamad Toha, JL.Raya Soreang K.M 17 Soreang 40911 Kabupaten Bandung"
