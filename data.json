@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:54:27+07:00",
+  "generatedAt": "2026-12-31T06:30:54+07:00",
   "source": "SIJAKA Kecamatan Soreang — snapshot prototipe Muse",
   "coverage": {
     "eventsFrom": "2026-12-01",
@@ -15,8 +15,8 @@
         "service": "SIJAKA API (snapshot)",
         "version": "v1",
         "readOnly": true,
-        "events": 49,
-        "invitations": 49,
+        "events": 50,
+        "invitations": 50,
         "coverage": "Desember 2026 – Januari 2027 (bulan berjalan + bulan berikutnya)"
       },
       "meta": {
@@ -24,25 +24,25 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "today": {
       "data": [
         {
-          "id": 49,
-          "title": "Sosialisasi Kepada Lembaga Desa dalam rangka mendukung Koperasi Desa Merah Putih (KDMP)",
-          "eventDate": "2026-12-30",
-          "date": "2026-12-30",
-          "startTime": "10.00",
+          "id": 50,
+          "title": "Kegiatan Sosialisasi Lembaga Desa tentang KDMP di Desa Sadu Tahun 2026",
+          "eventDate": "2026-12-31",
+          "date": "2026-12-31",
+          "startTime": "13.00",
           "endTime": "16.00",
           "endTimeUntilDone": true,
-          "venueName": "Aula Desa Pamekaran",
+          "venueName": "Aula Desa Sadu",
           "status": "Terjadwal",
           "categoryName": "Rapat",
           "categoryColor": "#2563EB",
-          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Pamekaran"
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Sadu"
         }
       ],
       "meta": {
@@ -50,7 +50,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -731,6 +731,20 @@
           "categoryName": "Rapat",
           "categoryColor": "#2563EB",
           "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Pamekaran"
+        },
+        {
+          "id": 50,
+          "title": "Kegiatan Sosialisasi Lembaga Desa tentang KDMP di Desa Sadu Tahun 2026",
+          "eventDate": "2026-12-31",
+          "date": "2026-12-31",
+          "startTime": "13.00",
+          "endTime": "16.00",
+          "endTimeUntilDone": true,
+          "venueName": "Aula Desa Sadu",
+          "status": "Terjadwal",
+          "categoryName": "Rapat",
+          "categoryColor": "#2563EB",
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Sadu"
         }
       ],
       "meta": {
@@ -738,12 +752,25 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "invitations": {
       "data": [
+        {
+          "id": 58,
+          "subject": "Kegiatan Sosialisasi Lembaga Desa tentang KDMP di Desa Sadu Tahun 2026",
+          "eventDate": "2026-12-31",
+          "date": "2026-12-31",
+          "startTime": "13.00",
+          "venueName": "Aula Desa Sadu",
+          "status": "Terkonfirmasi",
+          "letterDate": "2026-12-30",
+          "receivedAt": "2026-12-30",
+          "senderName": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Sadu",
+          "letterNumber": "400.3.10.8/038 - Desa Sadu"
+        },
         {
           "id": 57,
           "subject": "Sosialisasi Kepada Lembaga Desa dalam rangka mendukung Koperasi Desa Merah Putih (KDMP)",
@@ -1381,20 +1408,20 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "recap": {
       "data": {
         "month": "2026-12",
-        "totalKegiatan": 49,
-        "totalSuratTerkonfirmasi": 49,
+        "totalKegiatan": 50,
+        "totalSuratTerkonfirmasi": 50,
         "hadir": 1,
         "perKategori": [
           {
             "label": "Rapat",
-            "total": 32
+            "total": 33
           },
           {
             "label": "Tanpa kategori",
@@ -1539,10 +1566,6 @@
             "total": 1
           },
           {
-            "label": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung",
-            "total": 1
-          },
-          {
             "label": "Panitia Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029",
             "total": 1
           },
@@ -1551,7 +1574,15 @@
             "total": 1
           },
           {
+            "label": "Panitia Pengisian Anggota Badan Permusyawaratan Desa (BPD) Periode 2026-2034 Desa Soreang Kecamatan Soreang Kabupaten Bandung",
+            "total": 1
+          },
+          {
             "label": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Pamekaran",
+            "total": 1
+          },
+          {
+            "label": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Sadu",
             "total": 1
           }
         ],
@@ -1571,37 +1602,37 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "dailyText": {
       "data": {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "eventCount": 1,
-        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Rabu, 30 Desember 2026*\n\nWaktu : 10.00 s.d Selesai\nAcara : Sosialisasi Kepada Lembaga Desa dalam rangka mendukung Koperasi Desa Merah Putih (KDMP)\nTempat : Aula Desa Pamekaran\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
+        "text": "Assalamu'alaikum Bapak Ibu Pimpinan Ijin Menyampaikan Rangkuman Kegiatan Kecamatan Soreang\n*Kamis, 31 Desember 2026*\n\nWaktu : 13.00 s.d Selesai\nAcara : Kegiatan Sosialisasi Lembaga Desa tentang KDMP di Desa Sadu Tahun 2026\nTempat : Aula Desa Sadu\nYang Melaksanakan : -\n\nInfo untuk kegiatan yg belum terekap, terimakasih\nSekcam Kecamatan Soreang"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
     "weekly": {
       "data": {
         "weekStart": "2026-12-28",
-        "eventCount": 5,
-        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nSenin, 2026-12-28\n  09:00 s.d. Selesai  Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034, Aula Desa Panyirapan (PIC: -)\n\nSelasa, 2026-12-29\n  09:00 s.d. Selesai  Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029, Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan: Desk Rekonsiliasi Data Kepegawaian di Lingkungan Pemerintah Kabupaten Bandung, Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung (PIC: -)\n  10:00 s.d. Selesai  Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034, Gedung Pusat UMKM Desa Soreang (PIC: -)\n\nRabu, 2026-12-30\n  10:00 s.d. Selesai  Sosialisasi Kepada Lembaga Desa dalam rangka mendukung Koperasi Desa Merah Putih (KDMP), Aula Desa Pamekaran (PIC: -)"
+        "eventCount": 6,
+        "text": "AGENDA MINGGUAN KECAMATAN SOREANG\nPeriode 2026-12-28 s.d. 2027-01-03\n\nSenin, 2026-12-28\n  09:00 s.d. Selesai  Undangan Sertijab Kepengurusan BPD Periode 2019-2026 Kepada Kepengurusan BPD Periode 2026-2034, Aula Desa Panyirapan (PIC: -)\n\nSelasa, 2026-12-29\n  09:00 s.d. Selesai  Pelantikan Pengurus PWI Kab. Bandung Periode 2026-2029, Gedung Moh Toha, Komplek Pemkab. Bandung desa Pamekaran Kec Soreang (PIC: -)\n  09:00 s.d. Selesai  Undangan: Desk Rekonsiliasi Data Kepegawaian di Lingkungan Pemerintah Kabupaten Bandung, Gedung Dewi Sartika, Kompleks Pemerintah Kabupaten Bandung (PIC: -)\n  10:00 s.d. Selesai  Undangan Serah Terima Jabatan Anggota BPD Desa Soreang Masa Keanggotaan 2018-2026 kepada Anggota BPD Masa Keanggotaan 2026-2034, Gedung Pusat UMKM Desa Soreang (PIC: -)\n\nRabu, 2026-12-30\n  10:00 s.d. Selesai  Sosialisasi Kepada Lembaga Desa dalam rangka mendukung Koperasi Desa Merah Putih (KDMP), Aula Desa Pamekaran (PIC: -)\n\nKamis, 2026-12-31\n  13:00 s.d. Selesai  Kegiatan Sosialisasi Lembaga Desa tentang KDMP di Desa Sadu Tahun 2026, Aula Desa Sadu (PIC: -)"
       },
       "meta": {
         "readOnly": true,
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1725,6 +1756,9 @@
             "name": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Panyirapan"
           },
           {
+            "name": "Pemerintah Kabupaten Bandung Kecamatan Soreang Desa Sadu"
+          },
+          {
             "name": "Pemerintah Kabupaten Bandung SD Negeri Lemburmuncang"
           },
           {
@@ -1746,6 +1780,9 @@
           },
           {
             "name": "Aula Desa Panyirapan"
+          },
+          {
+            "name": "Aula Desa Sadu"
           },
           {
             "name": "Aula Desa Soreang"
@@ -1880,7 +1917,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     },
@@ -1919,7 +1956,7 @@
         "timezone": "Asia/Jakarta",
         "version": "v1",
         "snapshot": true,
-        "source": "Prototipe SIJAKA (Muse), diekspor 30 Desember 2026",
+        "source": "Prototipe SIJAKA (Muse), diekspor 31 Desember 2026",
         "note": "Cakupan jendela bergeser: kegiatan bulan berjalan + bulan berikutnya (Desember 2026 – Januari 2027), surat terkonfirmasi terbaru maks. 100, rekap bulan berjalan. Snapshot tersaring: tautan/kode sandi rapat, nama berkas, dan data pengguna tidak disertakan. Surat berstatus ditolak/duplikat tidak ditampilkan."
       }
     }
